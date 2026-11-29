@@ -293,12 +293,27 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const movieId = Number(params.get("id"));
-    const movieIndex = MOVIES.findIndex((m) => m.id === movieId);
+    const list = typeof MOVIES !== "undefined" && Array.isArray(MOVIES) ? MOVIES : [];
+    const movieIndex = list.findIndex((m) => m.id === movieId);
     const detailEl = document.getElementById("movieDetail");
     const navBarEl = document.getElementById("prevNextBar");
     const trailerFrame = document.getElementById("bgTrailerFrame");
 
-    if (movieIndex === -1) {
+    if (!list.length) {
+      document.title = "Data Error — One Piece Collection";
+      if (trailerFrame) {
+        trailerFrame.removeAttribute("src");
+      }
+      detailEl.innerHTML = `
+        <div class="not-found">
+          <h2>Could Not Load Movies Data</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            Check <code>movies.js</code> for syntax errors (like <code>Const</code> instead of <code>const</code>).
+          </p>
+          <a href="index.html" class="btn">Return to Collection</a>
+        </div>
+      `;
+    } else if (movieIndex === -1) {
       document.title = "Movie Not Found — One Piece Collection";
       if (trailerFrame) {
         trailerFrame.removeAttribute("src");
@@ -307,13 +322,13 @@
         <div class="not-found">
           <h2>Movie Not Found</h2>
           <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
-            We couldn't find that movie in the archive.
+            Open a movie from the collection or add <code>?id=1</code> through <code>?id=15</code> to the URL.
           </p>
           <a href="index.html" class="btn">Return to Collection</a>
         </div>
       `;
     } else {
-      const movie = MOVIES[movieIndex];
+      const movie = list[movieIndex];
       document.title = `${movie.title} (${movie.year}) — One Piece Collection`;
 
       if (trailerFrame && movie.trailerId) {
@@ -368,8 +383,8 @@
         </div>
       `;
 
-      const prevMovie = movieIndex > 0 ? MOVIES[movieIndex - 1] : null;
-      const nextMovie = movieIndex < MOVIES.length - 1 ? MOVIES[movieIndex + 1] : null;
+      const prevMovie = movieIndex > 0 ? list[movieIndex - 1] : null;
+      const nextMovie = movieIndex < list.length - 1 ? list[movieIndex + 1] : null;
 
       navBarEl.innerHTML = `
         <a href="${prevMovie ? `movie.html?id=${prevMovie.id}` : "#"}" class="btn ${prevMovie ? "" : "disabled"}">
@@ -377,6 +392,14 @@
         </a>
         <a href="${nextMovie ? `movie.html?id=${nextMovie.id}` : "#"}" class="btn ${nextMovie ? "" : "disabled"}">
           ${nextMovie ? `${nextMovie.num}: ${nextMovie.bannerTitle}` : "Next"} &rarr;
+        </a>
+      `;
+    }
+  </script>
+  <script src="ambience.js" defer></script>
+</body>
+</html>
+nerTitle}` : "Next"} &rarr;
         </a>
       `;
     }
