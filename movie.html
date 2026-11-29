@@ -316,53 +316,7 @@
   </script>
 </body>
 </html>
-disabled") + '">' +
-          (nextMovie ? nextMovie.num + ": " + nextMovie.bannerTitle : "Next") + " &rarr;" +
-        "</a>";
-    })();
-  </script>
-  <script src="ambience.js" defer></script>
-</body>
-</html>
-ra-notes">${movie.details}</p>
-        </div>
-      `;
-
-      const heroImg = document.getElementById("heroPosterImg");
-      if (heroImg) {
-        heroImg.addEventListener("error", () => {
-          heroImg.style.display = "none";
-        });
-      }
-
-      const prevMovie = movieIndex > 0 ? list[movieIndex - 1] : null;
-      const nextMovie = movieIndex < list.length - 1 ? list[movieIndex + 1] : null;
-
-      navBarEl.innerHTML = `
-        <a href="${prevMovie ? `movie.html?id=${prevMovie.id}` : "#"}" class="btn ${prevMovie ? "" : "disabled"}">
-          &larr; ${prevMovie ? `${prevMovie.num}: ${prevMovie.bannerTitle}` : "Previous"}
-        </a>
-        <a href="${nextMovie ? `movie.html?id=${nextMovie.id}` : "#"}" class="btn ${nextMovie ? "" : "disabled"}">
-          ${nextMovie ? `${nextMovie.num}: ${nextMovie.bannerTitle}` : "Next"} &rarr;
-        </a>
-      `;
-    }
-  </script>
-  <script src="ambience.js" defer></script>
-</body>
-</html>
-   <h2 class="section-title">About This Film</h2>
-          <p class="extra-notes">${movie.details}</p>
-        </div>
-      `;
-
-      const prevMovie = movieIndex > 0 ? list[movieIndex - 1] : null;
-      const nextMovie = movieIndex < list.length - 1 ? list[movieIndex + 1] : null;
-
-      navBarEl.innerHTML = `
-        <a href="${prevMovie ? `movie.html?id=${prevMovie.id}` : "#"}" class="btn ${prevMovie ? "" : "disabled"}">
-          &larr; ${prevMovie ? `${prevMovie.num}: ${prevMovie.bannerTitle}` : "Previous"}
-        </a>
+       </a>
         <a href="${nextMovie ? `movie.html?id=${nextMovie.id}` : "#"}" class="btn ${nextMovie ? "" : "disabled"}">
           ${nextMovie ? `${nextMovie.num}: ${nextMovie.bannerTitle}` : "Next"} &rarr;
         </a>
