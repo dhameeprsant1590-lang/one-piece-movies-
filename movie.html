@@ -308,7 +308,7 @@
         <div class="not-found">
           <h2>Could Not Load Movies Data</h2>
           <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
-            Check <code>movies.js</code> for syntax errors (like <code>Const</code> instead of <code>const</code>).
+            Check <code>movies.js</code> for syntax errors.
           </p>
           <a href="index.html" class="btn">Return to Collection</a>
         </div>
@@ -340,7 +340,7 @@
 
       detailEl.innerHTML = `
         <div class="hero-banner ${movie.bannerClass}">
-          <img src="${movie.image}" alt="${movie.title}" onerror="this.style.display='none'">
+          <img src="${movie.image}" alt="${movie.title}" id="heroPosterImg">
           <div class="hero-content">
             <span class="hero-num">${movie.num} &bull; ${movie.year}</span>
             <h1>${movie.title}</h1>
@@ -379,6 +379,34 @@
           <p class="synopsis">${movie.summary}</p>
 
           <h2 class="section-title">About This Film</h2>
+          <p class="extra-notes">${movie.details}</p>
+        </div>
+      `;
+
+      const heroImg = document.getElementById("heroPosterImg");
+      if (heroImg) {
+        heroImg.addEventListener("error", () => {
+          heroImg.style.display = "none";
+        });
+      }
+
+      const prevMovie = movieIndex > 0 ? list[movieIndex - 1] : null;
+      const nextMovie = movieIndex < list.length - 1 ? list[movieIndex + 1] : null;
+
+      navBarEl.innerHTML = `
+        <a href="${prevMovie ? `movie.html?id=${prevMovie.id}` : "#"}" class="btn ${prevMovie ? "" : "disabled"}">
+          &larr; ${prevMovie ? `${prevMovie.num}: ${prevMovie.bannerTitle}` : "Previous"}
+        </a>
+        <a href="${nextMovie ? `movie.html?id=${nextMovie.id}` : "#"}" class="btn ${nextMovie ? "" : "disabled"}">
+          ${nextMovie ? `${nextMovie.num}: ${nextMovie.bannerTitle}` : "Next"} &rarr;
+        </a>
+      `;
+    }
+  </script>
+  <script src="ambience.js" defer></script>
+</body>
+</html>
+   <h2 class="section-title">About This Film</h2>
           <p class="extra-notes">${movie.details}</p>
         </div>
       `;
