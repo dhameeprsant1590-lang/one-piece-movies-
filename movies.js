@@ -1,3 +1,4 @@
+
 const MOVIES = [
   {
     id: 1,
@@ -15,6 +16,7 @@ const MOVIES = [
     summary: "The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.",
     details: "Following the first major arc of the anime, Luffy, Zoro, Nami, and Usopp get drawn into a treasure hunt against El Drago and the Ganzo Pirates. It's a fast-paced, nostalgic adventure that captures early East Blue crew dynamics."
   },
+
   {
     id: 2,
     num: "Movie 02",
@@ -31,6 +33,7 @@ const MOVIES = [
     summary: "The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.",
     details: "After the Going Merry is stolen by the Thief Brothers, the crew tracks it to Clockwork Island—a giant fortress powered by clockwork mechanics—and faces off against the Trump Siblings and their boss, Bear King."
   },
+
   {
     id: 3,
     num: "Movie 03",
@@ -47,6 +50,7 @@ const MOVIES = [
     summary: "Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.",
     details: "Separated from the rest of the Straw Hats in a storm, Chopper washes ashore on Crown Island and is mistaken for the island's prophesied animal king while greedy poachers plot to steal the island's Horn Power."
   },
+
   {
     id: 4,
     num: "Movie 04",
@@ -63,6 +67,7 @@ const MOVIES = [
     summary: "The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.",
     details: "Widely praised as the turning point where One Piece movies became longer, darker, and more ambitious, Dead End Adventure pits the crew against ruthless bounty hunters, rival pirates, and former Marine Gasparde."
   },
+
   {
     id: 5,
     num: "Movie 05",
@@ -79,6 +84,7 @@ const MOVIES = [
     summary: "Zoro encounters a cursed sword and an old friend, putting his loyalty to the Straw Hats to the test.",
     details: "On Asuka Island, Zoro reunites with his childhood friend Saga, who has fallen under the control of the Seven Star Sword—forcing Luffy and the crew into a high-stakes showdown."
   },
+
   {
     id: 6,
     num: "Movie 06",
@@ -95,6 +101,7 @@ const MOVIES = [
     summary: "The crew visits a resort island and accepts a series of challenges, but the island's cheerful appearance hides a dark mystery.",
     details: "Directed by Mamoru Hosoda, this film stands out for its distinct visual style and psychological tension as Baron Omatsuri uses sinister trials to fracture trust among the Straw Hats."
   },
+
   {
     id: 7,
     num: "Movie 07",
@@ -111,6 +118,7 @@ const MOVIES = [
     summary: "The Straw Hats discover a strange island, solve mysteries, and uncover the secrets of its mechanical castle.",
     details: "Lured by a treasure chest containing a golden crown, the crew heads to Mecha Island and clashes with Ratchet, an inventor trying to awaken an ancient giant mechanical soldier."
   },
+
   {
     id: 8,
     num: "Movie 08",
@@ -127,6 +135,7 @@ const MOVIES = [
     summary: "A retelling of the Alabasta saga, as Vivi and the Straw Hats fight to save her kingdom from Crocodile.",
     details: "Condenses the Alabasta arc into a theatrical feature with updated animation and a few notable twists—such as Robin and Chopper already being part of the crew during the journey across the desert."
   },
+
   {
     id: 9,
     num: "Movie 09",
@@ -143,6 +152,7 @@ const MOVIES = [
     summary: "An alternate retelling of the Drum Island arc, with Chopper joining the Straw Hats in a different version of the story.",
     details: "Reimagines the Drum Island story with appearances from characters who hadn't joined yet in the original timeline—including Franky and the Thousand Sunny."
   },
+
   {
     id: 10,
     num: "Movie 10",
@@ -159,6 +169,7 @@ const MOVIES = [
     summary: "Legendary pirate Shiki threatens the East Blue, and Luffy's crew must stop his plan before disaster strikes.",
     details: "Written and story-supervised by Eiichiro Oda, Strong World brings back Shiki—a rival from Gol D. Roger's era—who kidnaps Nami and unleashes mutated beasts across the East Blue."
   },
+
   {
     id: 11,
     num: "Movie 11",
@@ -175,6 +186,7 @@ const MOVIES = [
     summary: "Luffy loses his treasured Straw Hat and embarks on a chase to retrieve it in this short 3D adventure.",
     details: "A lively 30-minute CGI short where a giant eagle snatches Luffy's straw hat, sparking a frantic pursuit across islands and a clash with a flamboyant pirate hunter."
   },
+
   {
     id: 12,
     num: "Movie 12",
@@ -191,6 +203,7 @@ const MOVIES = [
     summary: "The Straw Hats confront former Marine Admiral Z, who plans to wipe out pirates using powerful weapons.",
     details: "Set in the New World, Film Z delivers one of the most emotional antagonists in the franchise as former Admiral Zephyr wields Dyna Stones to destroy the New World's End Points."
   },
+
   {
     id: 13,
     num: "Movie 13",
@@ -207,6 +220,7 @@ const MOVIES = [
     summary: "The Straw Hats visit Gran Tesoro, a gigantic entertainment city ruled by the powerful casino king Gild Tesoro.",
     details: "A flashy casino heist and spectacle film aboard the world's largest independent nation of gold, where Gild Tesoro's Gol Gol Fruit controls everything around him."
   },
+
   {
     id: 14,
     num: "Movie 14",
@@ -223,6 +237,7 @@ const MOVIES = [
     summary: "Pirates from all over the world gather for the Pirate Festival, where the hunt for a treasure leads to a huge battle.",
     details: "Celebrates One Piece's 20th anime anniversary with massive fan-service matchups, Warlords, Marines, Supernovas, and a battle against former Roger Pirate crewmate Douglas Bullet."
   },
+
   {
     id: 15,
     num: "Movie 15",
@@ -240,14 +255,4 @@ const MOVIES = [
     details: "Blends musical sequences with high-stakes action on Elegia as Uta's Uta Uta Fruit powers trap thousands of listeners while secrets about her past with Shanks come to light."
   }
 ];
-."
-  }
-];
-    (nextMovie ? nextMovie.num + ": " + nextMovie.bannerTitle : "Next") + " &rarr;" +
-        "</a>";
-    })();
-  </script>
-  <script src="ambience.js" defer></script>
-</body>
-</html>
-  
+    
