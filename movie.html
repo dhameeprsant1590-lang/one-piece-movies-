@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -208,6 +209,10 @@
     }
 
     @media (max-width: 600px) {
+      body {
+        padding: 1.25rem 1rem;
+      }
+
       .hero-banner {
         height: 215px;
       }
@@ -219,11 +224,22 @@
       .detail-body {
         padding: 1.25rem;
       }
+
+      .nav-footer {
+        gap: 0.5rem;
+      }
+
+      .nav-footer .btn {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.65rem;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
+
     <div class="top-bar">
       <a href="index.html" class="btn">&larr; Back to All Movies</a>
     </div>
@@ -231,106 +247,233 @@
     <article class="detail-card" id="movieDetail"></article>
 
     <div class="nav-footer" id="prevNextBar"></div>
+
   </div>
 
   <script src="movies.js"></script>
+
   <script>
     const params = new URLSearchParams(window.location.search);
     const movieId = Number(params.get("id"));
-    const movieIndex = MOVIES.findIndex((m) => m.id === movieId);
+
     const detailEl = document.getElementById("movieDetail");
     const navBarEl = document.getElementById("prevNextBar");
 
-    if (movieIndex === -1) {
-      document.title = "Movie Not Found — One Piece Collection";
-      detailEl.innerHTML = `
-        <div class="not-found">
-          <h2>Movie Not Found</h2>
-          <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
-            We couldn't find that movie in the archive.
-          </p>
-          <a href="index.html" class="btn">Return to Collection</a>
-        </div>
-      `;
+    // Check that the movie database loaded
+    if (typeof MOVIES === "undefined" || !Array.isArray(MOVIES)) {
+      detailEl.textContent = "Movie database could not be loaded.";
     } else {
-      const movie = MOVIES[movieIndex];
-      document.title = `${movie.title} (${movie.year}) — One Piece Collection`;
 
-      detailEl.innerHTML = `
-        <div class="hero-banner ${movie.bannerClass}">
-          <img src="${movie.image}" alt="${movie.title}" onerror="this.style.display='none'">
-          <div class="hero-content">
-            <span class="hero-num">${movie.num} &bull; ${movie.year}</span>
-            <h1>${movie.title}</h1>
-          </div>
-        </div>
+      const movieIndex = MOVIES.findIndex(function (movie) {
+        return movie.id === movieId;
+      });
 
-        <div class="detail-body">
-          <div class="meta-grid">
-            <div class="meta-box">
-              <span class="meta-label">Release Year</span>
-              <span class="meta-value">${movie.year}</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-label">Runtime</span>
-              <span class="meta-value">${movie.runtime}</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-label">Era / Saga</span>
-              <span class="meta-value">${movie.saga}</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-label">Main Antagonist</span>
-              <span class="meta-value">${movie.villain}</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-label">Director</span>
-              <span class="meta-value">${movie.director}</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-label">Canon Status</span>
-              <span class="meta-value">${movie.canon}</span>
-            </div>
-          </div>
+      // Helper to create elements
+      function createElement(tag, className, text) {
+        const element = document.createElement(tag);
 
-          <h2 class="section-title">Overview</h2>
-          <p class="synopsis">${movie.summary}</p>
+        if (className) {
+          element.className = className;
+        }
 
-          <h2 class="section-title">About This Film</h2>
-          <p class="extra-notes">${movie.details}</p>
-        </div>
-      `;
+        if (text !== undefined && text !== null) {
+          element.textContent = text;
+        }
 
-      const prevMovie = movieIndex > 0 ? MOVIES[movieIndex - 1] : null;
-      const nextMovie = movieIndex < MOVIES.length - 1 ? MOVIES[movieIndex + 1] : null;
+        return element;
+      }
 
-      navBarEl.innerHTML = `
-        <a href="${prevMovie ? `movie.html?id=${prevMovie.id}` : "#"}" class="btn ${prevMovie ? "" : "disabled"}">
-          &larr; ${prevMovie ? `${prevMovie.num}: ${prevMovie.bannerTitle}` : "Previous"}
-        </a>
-        <a href="${nextMovie ? `movie.html?id=${nextMovie.id}` : "#"}" class="btn ${nextMovie ? "" : "disabled"}">
-          ${nextMovie ? `${nextMovie.num}: ${nextMovie.bannerTitle}` : "Next"} &rarr;
-        </a>
-      `;
+      // Helper to create links
+      function createLink(text, href, disabled) {
+        const link = createElement("a", "btn", text);
+        link.href = href;
+
+        if (disabled) {
+          link.classList.add("disabled");
+          link.setAttribute("aria-disabled", "true");
+        }
+
+        return link;
+      }
+
+      // Movie not found
+      if (movieIndex === -1) {
+        document.title = "Movie Not Found — One Piece Collection";
+
+        const notFound = createElement("div", "not-found");
+
+        const heading = createElement(
+          "h2",
+          "",
+          "Movie Not Found"
+        );
+
+        const message = createElement(
+          "p",
+          "",
+          "We couldn't find that movie in the archive."
+        );
+
+        message.style.color = "var(--text-muted)";
+        message.style.marginBottom = "1.25rem";
+
+        const returnLink = createLink(
+          "Return to Collection",
+          "index.html",
+          false
+        );
+
+        notFound.append(heading, message, returnLink);
+        detailEl.appendChild(notFound);
+      }
+
+      // Movie found
+      else {
+        const movie = MOVIES[movieIndex];
+
+        document.title =
+          movie.title + " (" + movie.year + ") — One Piece Collection";
+
+        // Hero banner
+        const hero = createElement(
+          "div",
+          "hero-banner " + (movie.bannerClass || "")
+        );
+
+        const heroImage = createElement("img");
+        heroImage.src = movie.image;
+        heroImage.alt = movie.title;
+
+        heroImage.addEventListener("error", function () {
+          heroImage.style.display = "none";
+        });
+
+        const heroContent = createElement("div", "hero-content");
+
+        const heroNum = createElement(
+          "span",
+          "hero-num",
+          movie.num + " • " + movie.year
+        );
+
+        const heroTitle = createElement("h1", "", movie.title);
+
+        heroContent.append(heroNum, heroTitle);
+        hero.append(heroImage, heroContent);
+
+        // Detail body
+        const detailBody = createElement("div", "detail-body");
+
+        // Metadata
+        const metaGrid = createElement("div", "meta-grid");
+
+        const metadata = [
+          ["Release Year", movie.year],
+          ["Runtime", movie.runtime],
+          ["Era / Saga", movie.saga],
+          ["Main Antagonist", movie.villain],
+          ["Director", movie.director],
+          ["Canon Status", movie.canon]
+        ];
+
+        metadata.forEach(function (item) {
+          const metaBox = createElement("div", "meta-box");
+
+          const label = createElement(
+            "span",
+            "meta-label",
+            item[0]
+          );
+
+          const value = createElement(
+            "span",
+            "meta-value",
+            item[1]
+          );
+
+          metaBox.append(label, value);
+          metaGrid.appendChild(metaBox);
+        });
+
+        // Overview
+        const overviewTitle = createElement(
+          "h2",
+          "section-title",
+          "Overview"
+        );
+
+        const synopsis = createElement(
+          "p",
+          "synopsis",
+          movie.summary
+        );
+
+        // Details
+        const detailsTitle = createElement(
+          "h2",
+          "section-title",
+          "About This Film"
+        );
+
+        const details = createElement(
+          "p",
+          "extra-notes",
+          movie.details
+        );
+
+        detailBody.append(
+          metaGrid,
+          overviewTitle,
+          synopsis,
+          detailsTitle,
+          details
+        );
+
+        detailEl.append(hero, detailBody);
+
+        // Previous and next movies
+        const prevMovie =
+          movieIndex > 0 ? MOVIES[movieIndex - 1] : null;
+
+        const nextMovie =
+          movieIndex < MOVIES.length - 1
+            ? MOVIES[movieIndex + 1]
+            : null;
+
+        // Previous
+        if (prevMovie) {
+          const previousLink = createLink(
+            "← " + prevMovie.num + ": " + prevMovie.bannerTitle,
+            "movie.html?id=" + prevMovie.id,
+            false
+          );
+
+          navBarEl.appendChild(previousLink);
+        } else {
+          navBarEl.appendChild(
+            createLink("← Previous", "#", true)
+          );
+        }
+
+        // Next
+        if (nextMovie) {
+          const nextLink = createLink(
+            nextMovie.num + ": " + nextMovie.bannerTitle + " →",
+            "movie.html?id=" + nextMovie.id,
+            false
+          );
+
+          navBarEl.appendChild(nextLink);
+        } else {
+          navBarEl.appendChild(
+            createLink("Next →", "#", true)
+          );
+        }
+      }
     }
   </script>
-</body>
-</html>
-       </a>
-        <a href="${nextMovie ? `movie.html?id=${nextMovie.id}` : "#"}" class="btn ${nextMovie ? "" : "disabled"}">
-          ${nextMovie ? `${nextMovie.num}: ${nextMovie.bannerTitle}` : "Next"} &rarr;
-        </a>
-      `;
-    }
-  </script>
+
   <script src="ambience.js" defer></script>
 </body>
-</html>
-nerTitle}` : "Next"} &rarr;
-        </a>
-      `;
-    }
-  </script>
-  <script src="ambience.js" defer></script>
-</body>
-</html>
+  </html>
+  
