@@ -172,29 +172,12 @@
       backdrop-filter: none;
     }
 
-    .b-gold {
-      background: linear-gradient(135deg, #b45309, #f59e0b);
-    }
-
-    .b-red {
-      background: linear-gradient(135deg, #991b1b, #ef4444);
-    }
-
-    .b-purple {
-      background: linear-gradient(135deg, #581c87, #9333ea);
-    }
-
-    .b-teal {
-      background: linear-gradient(135deg, #115e59, #14b8a6);
-    }
-
-    .b-ocean {
-      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-    }
-
-    .b-dark {
-      background: linear-gradient(135deg, #1f2937, #4b5563);
-    }
+    .b-gold { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .b-red { background: linear-gradient(135deg, #991b1b, #ef4444); }
+    .b-purple { background: linear-gradient(135deg, #581c87, #9333ea); }
+    .b-teal { background: linear-gradient(135deg, #115e59, #14b8a6); }
+    .b-ocean { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+    .b-dark { background: linear-gradient(135deg, #1f2937, #4b5563); }
 
     .banner img {
       position: absolute;
@@ -349,62 +332,48 @@
     </div>
   </header>
 
-  <main class="movie-grid">
+  <main class="movie-grid" id="movieGrid"></main>
 
-    <!-- MOVIE 01 -->
-    <article class="movie-card">
-      <a href="movie.html?id=1" class="card-link">
-        <div class="banner b-gold">
-          <img src="images/movie-01.jpg" alt="One Piece The Movie" onerror="this.style.display='none'">
-          <span class="year-badge">2000</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 01</span>
-            <span class="banner-title">Woonan's Gold</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece Movie: The Great Gold Pirate</h2>
-            <p>The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.</p>
-          </div>
-          <span class="tag">East Blue</span>
-        </div>
-      </a>
-    </article>
+  <footer>
+    Curated &amp; Listed by <span>Prashant S.</span> • Grand Line Archive
+  </footer>
 
-    <!-- MOVIE 02 -->
-    <article class="movie-card">
-      <a href="movie.html?id=2" class="card-link">
-        <div class="banner b-ocean">
-          <img src="images/movie-02.jpg" alt="Clockwork Island Adventure" onerror="this.style.display='none'">
-          <span class="year-badge">2001</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 02</span>
-            <span class="banner-title">Clockwork Island</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Clockwork Island Adventure</h2>
-            <p>The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.</p>
-          </div>
-          <span class="tag">East Blue</span>
-        </div>
-      </a>
-    </article>
+  <script src="movies.js"></script>
+  <script>
+    const gridEl = document.getElementById("movieGrid");
+    if (gridEl && typeof MOVIES !== "undefined" && Array.isArray(MOVIES)) {
+      gridEl.innerHTML = MOVIES.map((movie) => `
+        <article class="movie-card">
+          <a href="movie.html?id=${movie.id}" class="card-link">
+            <div class="banner ${movie.bannerClass}">
+              <img src="${movie.image}" alt="${movie.title}">
+              <span class="year-badge">${movie.year}</span>
+              <div class="banner-overlay">
+                <span class="banner-num">${movie.num}</span>
+                <span class="banner-title">${movie.bannerTitle}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h2>${movie.title}</h2>
+                <p>${movie.summary}</p>
+              </div>
+              <span class="tag">${movie.saga}</span>
+            </div>
+          </a>
+        </article>
+      `).join("");
 
-    <!-- MOVIE 03 -->
-    <article class="movie-card">
-      <a href="movie.html?id=3" class="card-link">
-        <div class="banner b-teal">
-          <img src="images/movie-03.jpg" alt="Chopper's Kingdom" onerror="this.style.display='none'">
-          <span class="year-badge">2002</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 03</span>
-            <span class="banner-title">Animal Kingdom</span>
-          </div>
-        </div>
-        <div class="card-body">
+      gridEl.querySelectorAll(".banner img").forEach((img) => {
+        img.addEventListener("error", () => {
+          img.style.display = "none";
+        });
+      });
+    }
+  </script>
+  <script src="ambience.js" defer></script>
+</body>
+</html>
           <div>
             <h2>Chopper's Kingdom on the Island of Strange Animals</h2>
             <p>Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.</p>
