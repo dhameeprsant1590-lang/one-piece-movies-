@@ -1,107 +1,105 @@
-(() => {
-  const AUDIO_SRC = "audio/bgm.mp3";
-  const STORAGE_KEY_TIME = "op_bgm_time";
-  const DEFAULT_VOLUME = 0.35;
+(function () {
+  const AUDIO_SRC = "audio/bgm.mp3"; // Change to your exact audio file path
+  const STORAGE_MUTED_KEY = "op_ambience_muted";
 
-  const audio = new Audio(AUDIO_SRC);
+  if (window.__opAmbienceInitialized) {
+    return;
+  }
+  window.__opAmbienceInitialized = true;
+
+  let isMuted = localStorage.getItem(STORAGE_MUTED_KEY) === "true";
+
+  const audio = window.__opAmbienceAudio || new Audio(AUDIO_SRC);
+  window.__opAmbienceAudio = audio;
   audio.loop = true;
   audio.preload = "auto";
-  audio.volume = DEFAULT_VOLUME;
+  audio.volume = 0.35;
+  audio.muted = isMuted;
 
-  const rawSaved = parseFloat(sessionStorage.getItem(STORAGE_KEY_TIME) || "0");
-  const savedTime = Number.isFinite(rawSaved) && rawSaved > 0 ? rawSaved : 0;
-  let hasSeeked = false;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "ambienceToggleBtn";
+  btn.setAttribute("aria-label", "Toggle background music");
+  btn.style.cssText = [
+    "position: fixed",
+    "right: 16px",
+    "bottom: 16px",
+    "z-index: 9999",
+    "padding: 0.55rem 0.9rem",
+    "border-radius: 999px",
+    "border: 1px solid rgba(245, 158, 11, 0.55)",
+    "background: rgba(15, 23, 42, 0.92)",
+    "color: #f8fafc",
+    "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "font-size: 0.82rem",
+    "font-weight: 700",
+    "cursor: pointer",
+    "box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45)"
+  ].join(";");
 
-  function applySavedTime() {
-    if (hasSeeked || savedTime <= 0) return;
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      audio.currentTime = savedTime % audio.duration;
-      hasSeeked = true;
-    } else {
-      try {
-        audio.currentTime = savedTime;
-        hasSeeked = true;
-      } catch (_) {}
-    }
-  }
-
-  audio.addEventListener("loadedmetadata", applySavedTime, { once: true });
-  audio.addEventListener("canplay", applySavedTime, { once: true });
-
-  function saveTimestamp() {
-    if (Number.isFinite(audio.currentTime) && audio.currentTime >= 0) {
-      sessionStorage.setItem(STORAGE_KEY_TIME, String(audio.currentTime));
-    }
-  }
-
-  async function startMusic() {
-    applySavedTime();
-    try {
-      await audio.play();
-      saveTimestamp();
-    } catch (_) {
-      // Waits for user gesture if browser blocks autoplay
-    }
-  }
-
-  startMusic();
-
-  function unlockAudio() {
-    if (audio.paused) {
-      startMusic();
-    }
-  }
-
-  ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
-    window.addEventListener(evt, unlockAudio, { passive: true });
-  });
-
-  window.addEventListener("pageshow", (event) => {
-    const latestSaved = parseFloat(sessionStorage.getItem(STORAGE_KEY_TIME) || "0");
-    if (
-      Number.isFinite(latestSaved) &&
-      latestSaved > 0 &&
-      Number.isFinite(audio.duration) &&
-      audio.duration > 0
-    ) {
-      const targetTime = latestSaved % audio.duration;
-      if (Math.abs(audio.currentTime - targetTime) > 1.5) {
-        try {
-          audio.currentTime = targetTime;
-        } catch (_) {}
-      }
-    }
-    if (event.persisted || audio.paused) {
-      startMusic();
-    }
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      saveTimestamp();
+  function updateButtonLabel() {
+    if (isMuted) {
+      btn.textContent = "Music: Off";
+      btn.style.color = "#94a3b8";
     } else if (audio.paused) {
-      startMusic();
+      btn.textContent = "Tap for Music";
+      btn.style.color = "#f59e0b";
+    } else {
+      btn.textContent = "Music: On";
+      btn.style.color = "#f59e0b";
+    }
+  }
+
+  function tryPlay() {
+    if (isMuted) {
+      updateButtonLabel();
+      return;
+    }
+    if (!audio.paused) {
+      updateButtonLabel();
+      return;
+    }
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(function () {
+          updateButtonLabel();
+        })
+        .catch(function () {
+          updateButtonLabel();
+        });
+    } else {
+      updateButtonLabel();
+    }
+  }
+
+  btn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    if (isMuted) {
+      isMuted = false;
+      audio.muted = false;
+      localStorage.setItem(STORAGE_MUTED_KEY, "false");
+      tryPlay();
+    } else if (audio.paused) {
+      tryPlay();
+    } else {
+      isMuted = true;
+      audio.muted = true;
+      localStorage.setItem(STORAGE_MUTED_KEY, "true");
+      updateButtonLabel();
     }
   });
 
-  let lastSavedAt = 0;
-  audio.addEventListener("timeupdate", () => {
-    const now = Date.now();
-    if (now - lastSavedAt >= 1000) {
-      lastSavedAt = now;
-      saveTimestamp();
-    }
-  });
+  function unlockOnFirstInteraction() {
+    tryPlay();
+    document.removeEventListener("pointerdown", unlockOnFirstInteraction);
+    document.removeEventListener("keydown", unlockOnFirstInteraction);
+  }
 
-  document.addEventListener(
-    "click",
-    (e) => {
-      if (e.target.closest("a")) {
-        saveTimestamp();
-      }
-    },
-    true
-  );
+  document.addEventListener("pointerdown", unlockOnFirstInteraction, { passive: true });
+  document.addEventListener("keydown", unlockOnFirstInteraction);
 
-  window.addEventListener("pagehide", saveTimestamp);
+  document.body.appendChild(btn);
+  updateButtonLabel();
+  tryPlay();
 })();
