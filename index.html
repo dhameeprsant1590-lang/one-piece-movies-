@@ -1,666 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One Piece Movies Collection</title>
-
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.88);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #f59e0b;
-      --border: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      padding: 2rem 1.5rem;
-      line-height: 1.5;
-      position: relative;
-      min-height: 100vh;
-    }
-
-    /* Background Video + Readability Overlay */
-    .bg-video-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      background: var(--bg);
-    }
-
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: blur(0px) saturate(0.85);
-      transform: scale(1.04);
-    }
-
-    .bg-video-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.72) 0%,
-        rgba(15, 23, 42, 0.82) 55%,
-        rgba(15, 23, 42, 0.90) 100%
-      );
-    }
-
-    header {
-      max-width: 1200px;
-      margin: 0 auto 2.5rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    header h1 {
-      font-size: 2.25rem;
-      color: var(--accent);
-      letter-spacing: 0.5px;
-      margin-bottom: 0.4rem;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    .curator-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.9rem;
-      padding: 0.35rem 1rem;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(245, 158, 11, 0.08);
-      letter-spacing: 0.3px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .curator-badge:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .curator-badge .dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .curator-badge strong {
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .movie-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .movie-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .movie-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
-      border-color: var(--accent);
-    }
-
-    .card-link {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .banner {
-      position: relative;
-      height: 165px;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1d4ed8, #0f172a);
-    }
-
-    .b-gold {
-      background: linear-gradient(135deg, #b45309, #f59e0b);
-    }
-
-    .b-red {
-      background: linear-gradient(135deg, #991b1b, #ef4444);
-    }
-
-    .b-purple {
-      background: linear-gradient(135deg, #581c87, #9333ea);
-    }
-
-    .b-teal {
-      background: linear-gradient(135deg, #115e59, #14b8a6);
-    }
-
-    .b-ocean {
-      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-    }
-
-    .b-dark {
-      background: linear-gradient(135deg, #1f2937, #4b5563);
-    }
-
-    .banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      z-index: 1;
-      transition: transform 0.3s ease;
-    }
-
-    .movie-card:hover .banner img {
-      transform: scale(1.05);
-    }
-
-    .banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(15, 23, 42, 0.92) 5%,
-        rgba(15, 23, 42, 0.2) 60%,
-        transparent 100%
-      );
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .banner-overlay {
-      position: relative;
-      z-index: 3;
-      padding: 0.85rem 1rem;
-      width: 100%;
-    }
-
-    .banner-num {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-      display: block;
-    }
-
-    .banner-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .year-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 3;
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-
-    .card-body {
-      padding: 1.15rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-body h2 {
-      font-size: 1.02rem;
-      margin-bottom: 0.45rem;
-      color: var(--text-main);
-    }
-
-    .card-body p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 0.9rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      background: #0f172a;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      align-self: flex-start;
-    }
-
-    footer {
-      max-width: 1200px;
-      margin: 3rem auto 0.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      position: relative;
-      z-index: 1;
-    }
-
-    footer span {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 1.25rem 1rem;
-      }
-
-      header h1 {
-        font-size: 1.8rem;
-      }
-
-      .movie-card {
-        backdrop-filter: none;
-        background: rgba(30, 41, 59, 0.94);
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071522">
+  <title>Grand Line Archive | One Piece Movies</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+<body class="home-page">
 
-<body>
-
-  <!-- Background Animation Video -->
-  <div class="bg-video-wrap" aria-hidden="true">
-    <video class="bg-video" autoplay loop muted playsinline preload="metadata">
-      <source src="videos/bg-anim.mp4" type="video/mp4" />
-    </video>
+  <div class="ocean-background">
+    <div class="ocean-glow"></div>
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+    <div class="particles" id="particles"></div>
   </div>
-  <div class="bg-video-scrim" aria-hidden="true"></div>
 
-  <header>
-    <h1>One Piece Theatrical Movies</h1>
-    <p>Complete filmography from East Blue to the New World — 15 Movies</p>
-    <div class="curator-badge">
-      <span class="dot"></span>
-      <span>Listed by <strong>Prashant S.</strong></span>
+  <nav class="top-nav">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">☠</span>
+      <span>GRAND LINE <b>ARCHIVE</b></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#collection">Movies</a>
+      <a href="#about">About</a>
+    </div>
+
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      ARCHIVE ONLINE
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow"><span></span> THE STRAW HAT CINEMA COLLECTION</div>
+
+      <h1>THE GRAND LINE<br><span>FILM ARCHIVE</span></h1>
+
+      <p class="hero-description">
+        Every theatrical adventure. Every legendary voyage.
+        Explore the cinematic journey of the Straw Hat Pirates.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#collection" class="primary-button">
+          <span>EXPLORE THE FILMS</span> <span>↘</span>
+        </a>
+        <span class="hero-caption">15 THEATRICAL MOVIES · 2000—2022</span>
+      </div>
+    </div>
+
+    <div class="ship-scene" aria-hidden="true">
+      <div class="ship-moon"></div>
+      <div class="ship-stars">✦　·　✧　　·　✦</div>
+
+      <div class="merry">
+        <svg viewBox="0 0 600 340" class="merry-svg">
+          <g class="sail-group">
+            <path d="M300 65 L300 235" stroke="#d8c59b" stroke-width="10"/>
+            <path d="M300 75 L155 205 L290 205 Z" fill="#f1e4c5" stroke="#d3b77c" stroke-width="4"/>
+            <path d="M305 100 L430 205 L305 205 Z" fill="#eee0bc" stroke="#d3b77c" stroke-width="4"/>
+            <path d="M300 70 L300 195" stroke="#9a7748" stroke-width="3"/>
+            <path d="M155 205 L300 205 L300 75 Z" fill="#e7d6ae" opacity=".25"/>
+            <path d="M305 100 L430 205 L305 205 Z" fill="#cdb98e" opacity=".25"/>
+          </g>
+
+          <path d="M275 50 Q300 30 325 50 L310 75 L290 75 Z" fill="#d9b66c"/>
+          <circle cx="300" cy="48" r="20" fill="#fff0ce"/>
+          <circle cx="294" cy="43" r="4" fill="#102132"/>
+          <circle cx="306" cy="43" r="4" fill="#102132"/>
+          <path d="M290 54 Q300 64 310 54" fill="none" stroke="#102132" stroke-width="3"/>
+
+          <path d="M100 235 L500 235 L455 285 Q300 325 145 285 Z"
+                fill="#7b4327" stroke="#d9ad67" stroke-width="5"/>
+          <path d="M135 250 L465 250" stroke="#c58b48" stroke-width="5"/>
+          <path d="M155 270 L445 270" stroke="#4d2b20" stroke-width="5"/>
+
+          <path d="M120 230 L160 215 L440 215 L480 230 Z"
+                fill="#b98142" stroke="#e4bd77" stroke-width="4"/>
+
+          <path d="M110 230 L150 245 L450 245 L490 230" fill="none" stroke="#f1c879" stroke-width="5"/>
+          <path d="M300 65 L300 245" stroke="#c5a46a" stroke-width="7"/>
+
+          <g fill="#d5b16e">
+            <circle cx="145" cy="245" r="5"/>
+            <circle cx="185" cy="245" r="5"/>
+            <circle cx="225" cy="245" r="5"/>
+            <circle cx="265" cy="245" r="5"/>
+            <circle cx="335" cy="245" r="5"/>
+            <circle cx="375" cy="245" r="5"/>
+            <circle cx="415" cy="245" r="5"/>
+            <circle cx="455" cy="245" r="5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ship-label">
+        <span>THE THOUSAND DREAMS</span>
+        <small>SAIL INTO THE UNKNOWN</small>
+      </div>
     </div>
   </header>
 
-  <main class="movie-grid">
+  <section class="stats-strip">
+    <div><strong>15</strong><span>THEATRICAL FILMS</span></div>
+    <div><strong>22</strong><span>YEARS OF ADVENTURE</span></div>
+    <div><strong>∞</strong><span>MEMORIES AT SEA</span></div>
+  </section>
 
-    <!-- MOVIE 01 -->
-    <article class="movie-card">
-      <a href="movie.html?id=1" class="card-link">
-        <div class="banner b-gold">
-          <img src="images/movie-01.jpg" alt="One Piece The Movie" onerror="this.style.display='none'">
-          <span class="year-badge">2000</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 01</span>
-            <span class="banner-title">Woonan's Gold</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece Movie: The Great Gold Pirate</h2>
-            <p>The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.</p>
-          </div>
-          <span class="tag">East Blue</span>
-        </div>
-      </a>
-    </article>
+  <main id="collection" class="collection-section">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow"><span></span> THE COMPLETE COLLECTION</div>
+        <h2>Movie <span>Voyages</span></h2>
+      </div>
 
-    <!-- MOVIE 02 -->
-    <article class="movie-card">
-      <a href="movie.html?id=2" class="card-link">
-        <div class="banner b-ocean">
-          <img src="images/movie-02.jpg" alt="Clockwork Island Adventure" onerror="this.style.display='none'">
-          <span class="year-badge">2001</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 02</span>
-            <span class="banner-title">Clockwork Island</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Clockwork Island Adventure</h2>
-            <p>The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.</p>
-          </div>
-          <span class="tag">East Blue</span>
-        </div>
-      </a>
-    </article>
+      <div class="collection-counter">
+        <span id="movieCount">15</span> FILMS IN THE ARCHIVE
+      </div>
+    </div>
 
-    <!-- MOVIE 03 -->
-    <article class="movie-card">
-      <a href="movie.html?id=3" class="card-link">
-        <div class="banner b-teal">
-          <img src="images/movie-03.jpg" alt="Chopper's Kingdom" onerror="this.style.display='none'">
-          <span class="year-badge">2002</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 03</span>
-            <span class="banner-title">Animal Kingdom</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Chopper's Kingdom on the Island of Strange Animals</h2>
-            <p>Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.</p>
-          </div>
-          <span class="tag">Grand Line</span>
-        </div>
-      </a>
-    </article>
+    <div class="filter-bar">
+      <span class="filter-label">CHOOSE YOUR VOYAGE</span>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">ALL FILMS</button>
+        <button class="filter-btn" data-filter="pre">PRE-TIMESKIP</button>
+        <button class="filter-btn" data-filter="post">NEW WORLD</button>
+      </div>
+    </div>
 
-    <!-- MOVIE 04 -->
-    <article class="movie-card">
-      <a href="movie.html?id=4" class="card-link">
-        <div class="banner b-red">
-          <img src="images/movie-04.jpg" alt="Dead End Adventure" onerror="this.style.display='none'">
-          <span class="year-badge">2003</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 04</span>
-            <span class="banner-title">Dead End Race</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Dead End Adventure</h2>
-            <p>The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.</p>
-          </div>
-          <span class="tag">Grand Line</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 05 -->
-    <article class="movie-card">
-      <a href="movie.html?id=5" class="card-link">
-        <div class="banner b-purple">
-          <img src="images/movie-05.jpg" alt="The Cursed Holy Sword" onerror="this.style.display='none'">
-          <span class="year-badge">2004</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 05</span>
-            <span class="banner-title">Cursed Sword</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>The Cursed Holy Sword</h2>
-            <p>Zoro encounters a cursed sword and an old friend, putting his loyalty to the Straw Hats to the test.</p>
-          </div>
-          <span class="tag">Grand Line</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 06 -->
-    <article class="movie-card">
-      <a href="movie.html?id=6" class="card-link">
-        <div class="banner b-dark">
-          <img src="images/movie-06.jpg" alt="Baron Omatsuri and the Secret Island" onerror="this.style.display='none'">
-          <span class="year-badge">2005</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 06</span>
-            <span class="banner-title">Secret Island</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Baron Omatsuri and the Secret Island</h2>
-            <p>The crew visits a resort island and accepts a series of challenges, but the island's cheerful appearance hides a dark mystery.</p>
-          </div>
-          <span class="tag">Grand Line</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 07 -->
-    <article class="movie-card">
-      <a href="movie.html?id=7" class="card-link">
-        <div class="banner b-gold">
-          <img src="images/movie-07.jpg" alt="The Giant Mechanical Soldier of Karakuri Castle" onerror="this.style.display='none'">
-          <span class="year-badge">2006</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 07</span>
-            <span class="banner-title">Karakuri Castle</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>The Giant Mechanical Soldier of Karakuri Castle</h2>
-            <p>The Straw Hats discover a strange island, solve mysteries, and uncover the secrets of its mechanical castle.</p>
-          </div>
-          <span class="tag">Grand Line</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 08 -->
-    <article class="movie-card">
-      <a href="movie.html?id=8" class="card-link">
-        <div class="banner b-gold">
-          <img src="images/movie-08.jpg" alt="Episode of Alabasta" onerror="this.style.display='none'">
-          <span class="year-badge">2007</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 08</span>
-            <span class="banner-title">Desert Princess</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Episode of Alabasta: The Desert Princess and the Pirates</h2>
-            <p>A retelling of the Alabasta saga, as Vivi and the Straw Hats fight to save her kingdom from Crocodile.</p>
-          </div>
-          <span class="tag">Alabasta Saga</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 09 -->
-    <article class="movie-card">
-      <a href="movie.html?id=9" class="card-link">
-        <div class="banner b-teal">
-          <img src="images/movie-09.jpg" alt="Episode of Chopper Plus" onerror="this.style.display='none'">
-          <span class="year-badge">2008</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 09</span>
-            <span class="banner-title">Miracle Sakura</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Episode of Chopper Plus: Bloom in the Winter, Miracle Sakura</h2>
-            <p>An alternate retelling of the Drum Island arc, with Chopper joining the Straw Hats in a different version of the story.</p>
-          </div>
-          <span class="tag">Drum Island</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 10 -->
-    <article class="movie-card">
-      <a href="movie.html?id=10" class="card-link">
-        <div class="banner b-red">
-          <img src="images/movie-10.jpg" alt="One Piece Strong World" onerror="this.style.display='none'">
-          <span class="year-badge">2009</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 10</span>
-            <span class="banner-title">Strong World</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece Film: Strong World</h2>
-            <p>Legendary pirate Shiki threatens the East Blue, and Luffy's crew must stop his plan before disaster strikes.</p>
-          </div>
-          <span class="tag">Pre-Timeskip</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 11 -->
-    <article class="movie-card">
-      <a href="movie.html?id=11" class="card-link">
-        <div class="banner b-ocean">
-          <img src="images/movie-11.jpg" alt="3D Straw Hat Chase" onerror="this.style.display='none'">
-          <span class="year-badge">2011</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 11</span>
-            <span class="banner-title">Straw Hat Chase</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece 3D: Straw Hat Chase</h2>
-            <p>Luffy loses his treasured Straw Hat and embarks on a chase to retrieve it in this short 3D adventure.</p>
-          </div>
-          <span class="tag">3D Short Film</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 12 -->
-    <article class="movie-card">
-      <a href="movie.html?id=12" class="card-link">
-        <div class="banner b-dark">
-          <img src="images/movie-12.jpg" alt="One Piece Film Z" onerror="this.style.display='none'">
-          <span class="year-badge">2012</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 12</span>
-            <span class="banner-title">Film Z</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece Film: Z</h2>
-            <p>The Straw Hats confront former Marine Admiral Z, who plans to wipe out pirates using powerful weapons.</p>
-          </div>
-          <span class="tag">New World</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 13 -->
-    <article class="movie-card">
-      <a href="movie.html?id=13" class="card-link">
-        <div class="banner b-gold">
-          <img src="images/movie-13.jpg" alt="One Piece Film Gold" onerror="this.style.display='none'">
-          <span class="year-badge">2016</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 13</span>
-            <span class="banner-title">Film Gold</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece Film: Gold</h2>
-            <p>The Straw Hats visit Gran Tesoro, a gigantic entertainment city ruled by the powerful casino king Gild Tesoro.</p>
-          </div>
-          <span class="tag">New World</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 14 -->
-    <article class="movie-card">
-      <a href="movie.html?id=14" class="card-link">
-        <div class="banner b-purple">
-          <img src="images/movie-14.jpg" alt="One Piece Stampede" onerror="this.style.display='none'">
-          <span class="year-badge">2019</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 14</span>
-            <span class="banner-title">Stampede</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece: Stampede</h2>
-            <p>Pirates from all over the world gather for the Pirate Festival, where the hunt for a treasure leads to a huge battle.</p>
-          </div>
-          <span class="tag">Pirate Festival</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 15 -->
-    <article class="movie-card">
-      <a href="movie.html?id=15" class="card-link">
-        <div class="banner b-red">
-          <img src="images/movie-15.jpg" alt="One Piece Film Red" onerror="this.style.display='none'">
-          <span class="year-badge">2022</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 15</span>
-            <span class="banner-title">Film Red</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>One Piece Film: Red</h2>
-            <p>The Straw Hats attend the concert of Uta, a world-famous singer whose connection to Shanks reveals a major secret.</p>
-          </div>
-          <span class="tag">New World</span>
-        </div>
-      </a>
-    </article>
-
+    <div id="movieGrid" class="movie-grid"></div>
   </main>
 
-  <footer>
-    Curated &amp; Listed by <span>Prashant S.</span> • Grand Line Archive
+  <section id="about" class="about-section">
+    <div class="about-mark">☠</div>
+    <div>
+      <div class="eyebrow">A FAN-MADE COLLECTION</div>
+      <h2>THE SEA IS <span>CALLING.</span></h2>
+      <p>A personal archive dedicated to the theatrical adventures of One Piece.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>GRAND LINE ARCHIVE</span>
+    <span>CURATED BY PRASHANT S.</span>
+    <span>SET SAIL · 2026</span>
   </footer>
+
+  <script src="movies.js"></script>
+  <script>
+    const grid = document.getElementById("movieGrid");
+
+    function getMovieNumber(movie, index) {
+      return String(index + 1).padStart(2, "0");
+    }
+
+    function getMovieEra(movie) {
+      const text = (movie.saga || "").toLowerCase();
+
+      if (
+        text.includes("new world") ||
+        text.includes("timeskip") ||
+        text.includes("time skip") ||
+        text.includes("pirate festival")
+      ) {
+        return "post";
+      }
+
+      if (movie.year >= 2012) return "post";
+      return "pre";
+    }
+
+    function createMovieCard(movie, index) {
+      const card = document.createElement("a");
+      card.className = "movie-card";
+      card.href = "movie.html?id=" + movie.id;
+      card.dataset.era = getMovieEra(movie);
+
+      const poster = document.createElement("div");
+      poster.className = "movie-poster";
+
+      const img = document.createElement("img");
+      img.src = movie.image || ("images/movie-" + getMovieNumber(movie, index) + ".jpg");
+      img.alt = movie.title;
+      img.loading = "lazy";
+
+      img.onerror = function () {
+        img.style.display = "none";
+        poster.classList.add("poster-fallback");
+      };
+
+      const shade = document.createElement("div");
+      shade.className = "poster-shade";
+
+      const number = document.createElement("span");
+      number.className = "poster-number";
+      number.textContent = "FILM " + getMovieNumber(movie, index);
+
+      const year = document.createElement("span");
+      year.className = "poster-year";
+      year.textContent = movie.year || "";
+
+      const posterText = document.createElement("div");
+      posterText.className = "poster-text";
+
+      const title = document.createElement("h3");
+      title.textContent = movie.bannerTitle || movie.title;
+
+      const subtitle = document.createElement("span");
+      subtitle.textContent = movie.saga || "GRAND LINE";
+
+      posterText.append(title, subtitle);
+      poster.append(img, shade, number, year, posterText);
+
+      const body = document.createElement("div");
+      body.className = "movie-card-body";
+
+      const fullTitle = document.createElement("h4");
+      fullTitle.textContent = movie.title;
+
+      const description = document.createElement("p");
+      description.textContent = movie.summary || movie.details || "";
+
+      const bottom = document.createElement("div");
+      bottom.className = "card-bottom";
+
+      const tag = document.createElement("span");
+      tag.className = "movie-tag";
+      tag.textContent = movie.saga || "MOVIE";
+
+      const arrow = document.createElement("span");
+      arrow.className = "card-arrow";
+      arrow.textContent = "↗";
+
+      bottom.append(tag, arrow);
+      body.append(fullTitle, description, bottom);
+      card.append(poster, body);
+
+      return card;
+    }
+
+    function renderMovies(filter) {
+      grid.replaceChildren();
+
+      MOVIES.forEach(function (movie, index) {
+        if (filter !== "all" && getMovieEra(movie) !== filter) {
+          return;
+        }
+
+        grid.appendChild(createMovieCard(movie, index));
+      });
+
+      document.getElementById("movieCount").textContent =
+        grid.children.length;
+    }
+
+    renderMovies("all");
+
+    document.querySelectorAll(".filter-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.querySelectorAll(".filter-btn").forEach(function (b) {
+          b.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderMovies(button.dataset.filter);
+      });
+    });
+
+    // Floating atmospheric particles
+    const particleContainer = document.getElementById("particles");
+
+    for (let i = 0; i < 35; i++) {
+      const particle = document.createElement("span");
+      particle.className = "particle";
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.animationDelay = Math.random() * 12 + "s";
+      particle.style.animationDuration = 8 + Math.random() * 12 + "s";
+      particleContainer.appendChild(particle);
+    }
+  </script>
 
   <script src="ambience.js" defer></script>
 </body>
+  </html>
   
-            </html>
-                                                      
