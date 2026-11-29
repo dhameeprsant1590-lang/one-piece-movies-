@@ -47,7 +47,6 @@
       font-size: 1rem;
     }
 
-    /* Attractive Credit Badge */
     .curator-badge {
       display: inline-flex;
       align-items: center;
@@ -98,13 +97,21 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .movie-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
       border-color: var(--accent);
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
 
     .banner {
@@ -147,7 +154,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 20%;
       z-index: 1;
       transition: transform 0.3s ease;
     }
@@ -279,287 +286,317 @@
 
     <!-- MOVIE 01 -->
     <article class="movie-card">
-      <div class="banner b-gold">
-        <img src="images/IMG_b936513f-7770-4446-81a6-40f0517b8870.webp" alt="One Piece The Movie" onerror="this.style.display='none'">
-        <span class="year-badge">2000</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 01</span>
-          <span class="banner-title">Woonan's Gold</span>
+      <a href="movie.html?id=1" class="card-link">
+        <div class="banner b-gold">
+          <img src="images/movie-01.jpg" alt="One Piece The Movie" onerror="this.style.display='none'">
+          <span class="year-badge">2000</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 01</span>
+            <span class="banner-title">Woonan's Gold</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece: The Movie</h2>
-          <p>The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece: The Movie</h2>
+            <p>The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.</p>
+          </div>
+          <span class="tag">East Blue</span>
         </div>
-        <span class="tag">East Blue</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 02 -->
     <article class="movie-card">
-      <div class="banner b-ocean">
-        <img src="images/movie-02.jpg" alt="Clockwork Island Adventure" onerror="this.style.display='none'">
-        <span class="year-badge">2001</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 02</span>
-          <span class="banner-title">Clockwork Island</span>
+      <a href="movie.html?id=2" class="card-link">
+        <div class="banner b-ocean">
+          <img src="images/movie-02.jpg" alt="Clockwork Island Adventure" onerror="this.style.display='none'">
+          <span class="year-badge">2001</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 02</span>
+            <span class="banner-title">Clockwork Island</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>Clockwork Island Adventure</h2>
-          <p>The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.</p>
+        <div class="card-body">
+          <div>
+            <h2>Clockwork Island Adventure</h2>
+            <p>The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.</p>
+          </div>
+          <span class="tag">East Blue</span>
         </div>
-        <span class="tag">East Blue</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 03 -->
     <article class="movie-card">
-      <div class="banner b-teal">
-        <img src="images/movie-03.jpg" alt="Chopper's Kingdom" onerror="this.style.display='none'">
-        <span class="year-badge">2002</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 03</span>
-          <span class="banner-title">Animal Kingdom</span>
+      <a href="movie.html?id=3" class="card-link">
+        <div class="banner b-teal">
+          <img src="images/movie-03.jpg" alt="Chopper's Kingdom" onerror="this.style.display='none'">
+          <span class="year-badge">2002</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 03</span>
+            <span class="banner-title">Animal Kingdom</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>Chopper's Kingdom on the Island of Strange Animals</h2>
-          <p>Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.</p>
+        <div class="card-body">
+          <div>
+            <h2>Chopper's Kingdom on the Island of Strange Animals</h2>
+            <p>Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.</p>
+          </div>
+          <span class="tag">Grand Line</span>
         </div>
-        <span class="tag">Grand Line</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 04 -->
     <article class="movie-card">
-      <div class="banner b-red">
-        <img src="images/movie-04.jpg" alt="Dead End Adventure" onerror="this.style.display='none'">
-        <span class="year-badge">2003</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 04</span>
-          <span class="banner-title">Dead End Race</span>
+      <a href="movie.html?id=4" class="card-link">
+        <div class="banner b-red">
+          <img src="images/movie-04.jpg" alt="Dead End Adventure" onerror="this.style.display='none'">
+          <span class="year-badge">2003</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 04</span>
+            <span class="banner-title">Dead End Race</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>Dead End Adventure</h2>
-          <p>The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.</p>
+        <div class="card-body">
+          <div>
+            <h2>Dead End Adventure</h2>
+            <p>The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.</p>
+          </div>
+          <span class="tag">Grand Line</span>
         </div>
-        <span class="tag">Grand Line</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 05 -->
     <article class="movie-card">
-      <div class="banner b-purple">
-        <img src="images/movie-05.jpg" alt="The Cursed Holy Sword" onerror="this.style.display='none'">
-        <span class="year-badge">2004</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 05</span>
-          <span class="banner-title">Cursed Sword</span>
+      <a href="movie.html?id=5" class="card-link">
+        <div class="banner b-purple">
+          <img src="images/movie-05.jpg" alt="The Cursed Holy Sword" onerror="this.style.display='none'">
+          <span class="year-badge">2004</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 05</span>
+            <span class="banner-title">Cursed Sword</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>The Cursed Holy Sword</h2>
-          <p>Zoro encounters a cursed sword and an old friend, putting his loyalty to the Straw Hats to the test.</p>
+        <div class="card-body">
+          <div>
+            <h2>The Cursed Holy Sword</h2>
+            <p>Zoro encounters a cursed sword and an old friend, putting his loyalty to the Straw Hats to the test.</p>
+          </div>
+          <span class="tag">Grand Line</span>
         </div>
-        <span class="tag">Grand Line</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 06 -->
     <article class="movie-card">
-      <div class="banner b-dark">
-        <img src="images/movie-06.jpg" alt="Baron Omatsuri and the Secret Island" onerror="this.style.display='none'">
-        <span class="year-badge">2005</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 06</span>
-          <span class="banner-title">Secret Island</span>
+      <a href="movie.html?id=6" class="card-link">
+        <div class="banner b-dark">
+          <img src="images/movie-06.jpg" alt="Baron Omatsuri and the Secret Island" onerror="this.style.display='none'">
+          <span class="year-badge">2005</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 06</span>
+            <span class="banner-title">Secret Island</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>Baron Omatsuri and the Secret Island</h2>
-          <p>The crew visits a resort island and accepts a series of challenges, but the island's cheerful appearance hides a dark mystery.</p>
+        <div class="card-body">
+          <div>
+            <h2>Baron Omatsuri and the Secret Island</h2>
+            <p>The crew visits a resort island and accepts a series of challenges, but the island's cheerful appearance hides a dark mystery.</p>
+          </div>
+          <span class="tag">Grand Line</span>
         </div>
-        <span class="tag">Grand Line</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 07 -->
     <article class="movie-card">
-      <div class="banner b-gold">
-        <img src="images/movie-07.jpg" alt="The Giant Mechanical Soldier of Karakuri Castle" onerror="this.style.display='none'">
-        <span class="year-badge">2006</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 07</span>
-          <span class="banner-title">Karakuri Castle</span>
+      <a href="movie.html?id=7" class="card-link">
+        <div class="banner b-gold">
+          <img src="images/movie-07.jpg" alt="The Giant Mechanical Soldier of Karakuri Castle" onerror="this.style.display='none'">
+          <span class="year-badge">2006</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 07</span>
+            <span class="banner-title">Karakuri Castle</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>The Giant Mechanical Soldier of Karakuri Castle</h2>
-          <p>The Straw Hats discover a strange island, solve mysteries, and uncover the secrets of its mechanical castle.</p>
+        <div class="card-body">
+          <div>
+            <h2>The Giant Mechanical Soldier of Karakuri Castle</h2>
+            <p>The Straw Hats discover a strange island, solve mysteries, and uncover the secrets of its mechanical castle.</p>
+          </div>
+          <span class="tag">Grand Line</span>
         </div>
-        <span class="tag">Grand Line</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 08 -->
     <article class="movie-card">
-      <div class="banner b-gold">
-        <img src="images/movie-08.jpg" alt="Episode of Alabasta" onerror="this.style.display='none'">
-        <span class="year-badge">2007</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 08</span>
-          <span class="banner-title">Desert Princess</span>
+      <a href="movie.html?id=8" class="card-link">
+        <div class="banner b-gold">
+          <img src="images/movie-08.jpg" alt="Episode of Alabasta" onerror="this.style.display='none'">
+          <span class="year-badge">2007</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 08</span>
+            <span class="banner-title">Desert Princess</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>Episode of Alabasta: The Desert Princess and the Pirates</h2>
-          <p>A retelling of the Alabasta saga, as Vivi and the Straw Hats fight to save her kingdom from Crocodile.</p>
+        <div class="card-body">
+          <div>
+            <h2>Episode of Alabasta: The Desert Princess and the Pirates</h2>
+            <p>A retelling of the Alabasta saga, as Vivi and the Straw Hats fight to save her kingdom from Crocodile.</p>
+          </div>
+          <span class="tag">Alabasta Saga</span>
         </div>
-        <span class="tag">Alabasta Saga</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 09 -->
     <article class="movie-card">
-      <div class="banner b-teal">
-        <img src="images/movie-09.jpg" alt="Episode of Chopper Plus" onerror="this.style.display='none'">
-        <span class="year-badge">2008</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 09</span>
-          <span class="banner-title">Miracle Sakura</span>
+      <a href="movie.html?id=9" class="card-link">
+        <div class="banner b-teal">
+          <img src="images/movie-09.jpg" alt="Episode of Chopper Plus" onerror="this.style.display='none'">
+          <span class="year-badge">2008</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 09</span>
+            <span class="banner-title">Miracle Sakura</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>Episode of Chopper Plus: Bloom in the Winter, Miracle Sakura</h2>
-          <p>An alternate retelling of the Drum Island arc, with Chopper joining the Straw Hats in a different version of the story.</p>
+        <div class="card-body">
+          <div>
+            <h2>Episode of Chopper Plus: Bloom in the Winter, Miracle Sakura</h2>
+            <p>An alternate retelling of the Drum Island arc, with Chopper joining the Straw Hats in a different version of the story.</p>
+          </div>
+          <span class="tag">Drum Island</span>
         </div>
-        <span class="tag">Drum Island</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 10 -->
     <article class="movie-card">
-      <div class="banner b-red">
-        <img src="images/movie-10.jpg" alt="One Piece Strong World" onerror="this.style.display='none'">
-        <span class="year-badge">2009</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 10</span>
-          <span class="banner-title">Strong World</span>
+      <a href="movie.html?id=10" class="card-link">
+        <div class="banner b-red">
+          <img src="images/movie-10.jpg" alt="One Piece Strong World" onerror="this.style.display='none'">
+          <span class="year-badge">2009</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 10</span>
+            <span class="banner-title">Strong World</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece Film: Strong World</h2>
-          <p>Legendary pirate Shiki threatens the East Blue, and Luffy's crew must stop his plan before disaster strikes.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece Film: Strong World</h2>
+            <p>Legendary pirate Shiki threatens the East Blue, and Luffy's crew must stop his plan before disaster strikes.</p>
+          </div>
+          <span class="tag">Pre-Timeskip</span>
         </div>
-        <span class="tag">Pre-Timeskip</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 11 -->
     <article class="movie-card">
-      <div class="banner b-ocean">
-        <img src="images/movie-11.jpg" alt="3D Straw Hat Chase" onerror="this.style.display='none'">
-        <span class="year-badge">2011</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 11</span>
-          <span class="banner-title">Straw Hat Chase</span>
+      <a href="movie.html?id=11" class="card-link">
+        <div class="banner b-ocean">
+          <img src="images/movie-11.jpg" alt="3D Straw Hat Chase" onerror="this.style.display='none'">
+          <span class="year-badge">2011</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 11</span>
+            <span class="banner-title">Straw Hat Chase</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece 3D: Straw Hat Chase</h2>
-          <p>Luffy loses his treasured Straw Hat and embarks on a chase to retrieve it in this short 3D adventure.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece 3D: Straw Hat Chase</h2>
+            <p>Luffy loses his treasured Straw Hat and embarks on a chase to retrieve it in this short 3D adventure.</p>
+          </div>
+          <span class="tag">3D Short Film</span>
         </div>
-        <span class="tag">3D Short Film</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 12 -->
     <article class="movie-card">
-      <div class="banner b-dark">
-        <img src="images/movie-12.jpg" alt="One Piece Film Z" onerror="this.style.display='none'">
-        <span class="year-badge">2012</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 12</span>
-          <span class="banner-title">Film Z</span>
+      <a href="movie.html?id=12" class="card-link">
+        <div class="banner b-dark">
+          <img src="images/movie-12.jpg" alt="One Piece Film Z" onerror="this.style.display='none'">
+          <span class="year-badge">2012</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 12</span>
+            <span class="banner-title">Film Z</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece Film: Z</h2>
-          <p>The Straw Hats confront former Marine Admiral Z, who plans to wipe out pirates using powerful weapons.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece Film: Z</h2>
+            <p>The Straw Hats confront former Marine Admiral Z, who plans to wipe out pirates using powerful weapons.</p>
+          </div>
+          <span class="tag">New World</span>
         </div>
-        <span class="tag">New World</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 13 -->
     <article class="movie-card">
-      <div class="banner b-gold">
-        <img src="images/movie-13.jpg" alt="One Piece Film Gold" onerror="this.style.display='none'">
-        <span class="year-badge">2016</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 13</span>
-          <span class="banner-title">Film Gold</span>
+      <a href="movie.html?id=13" class="card-link">
+        <div class="banner b-gold">
+          <img src="images/movie-13.jpg" alt="One Piece Film Gold" onerror="this.style.display='none'">
+          <span class="year-badge">2016</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 13</span>
+            <span class="banner-title">Film Gold</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece Film: Gold</h2>
-          <p>The Straw Hats visit Gran Tesoro, a gigantic entertainment city ruled by the powerful casino king Gild Tesoro.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece Film: Gold</h2>
+            <p>The Straw Hats visit Gran Tesoro, a gigantic entertainment city ruled by the powerful casino king Gild Tesoro.</p>
+          </div>
+          <span class="tag">New World</span>
         </div>
-        <span class="tag">New World</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 14 -->
     <article class="movie-card">
-      <div class="banner b-purple">
-        <img src="images/movie-14.jpg" alt="One Piece Stampede" onerror="this.style.display='none'">
-        <span class="year-badge">2019</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 14</span>
-          <span class="banner-title">Stampede</span>
+      <a href="movie.html?id=14" class="card-link">
+        <div class="banner b-purple">
+          <img src="images/movie-14.jpg" alt="One Piece Stampede" onerror="this.style.display='none'">
+          <span class="year-badge">2019</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 14</span>
+            <span class="banner-title">Stampede</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece: Stampede</h2>
-          <p>Pirates from all over the world gather for the Pirate Festival, where the hunt for a treasure leads to a huge battle.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece: Stampede</h2>
+            <p>Pirates from all over the world gather for the Pirate Festival, where the hunt for a treasure leads to a huge battle.</p>
+          </div>
+          <span class="tag">Pirate Festival</span>
         </div>
-        <span class="tag">Pirate Festival</span>
-      </div>
+      </a>
     </article>
 
     <!-- MOVIE 15 -->
     <article class="movie-card">
-      <div class="banner b-red">
-        <img src="images/movie-15.jpg" alt="One Piece Film Red" onerror="this.style.display='none'">
-        <span class="year-badge">2022</span>
-        <div class="banner-overlay">
-          <span class="banner-num">Movie 15</span>
-          <span class="banner-title">Film Red</span>
+      <a href="movie.html?id=15" class="card-link">
+        <div class="banner b-red">
+          <img src="images/movie-15.jpg" alt="One Piece Film Red" onerror="this.style.display='none'">
+          <span class="year-badge">2022</span>
+          <div class="banner-overlay">
+            <span class="banner-num">Movie 15</span>
+            <span class="banner-title">Film Red</span>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <h2>One Piece Film: Red</h2>
-          <p>The Straw Hats attend the concert of Uta, a world-famous singer whose connection to Shanks reveals a major secret.</p>
+        <div class="card-body">
+          <div>
+            <h2>One Piece Film: Red</h2>
+            <p>The Straw Hats attend the concert of Uta, a world-famous singer whose connection to Shanks reveals a major secret.</p>
+          </div>
+          <span class="tag">New World</span>
         </div>
-        <span class="tag">New World</span>
-      </div>
+      </a>
     </article>
 
   </main>
@@ -569,5 +606,4 @@
   </footer>
 
 </body>
-  </html>
-  
+</html>
