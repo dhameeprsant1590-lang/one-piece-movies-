@@ -273,6 +273,15 @@ aniguchi",
     details: "Blends musical sequences with high-stakes action on Elegia as Uta's Uta Uta Fruit powers trap thousands of listeners while secrets about her past with Shanks come to light."
   }
 ];
+aniguchi",
+    villain: "Uta / Tot Musica",
+    image: "images/movie-15.jpg",
+    bannerClass: "b-red",
+    trailerId: "eU0i7L3cakI",
+    summary: "The Straw Hats attend the concert of Uta, a world-famous singer whose connection to Shanks reveals a major secret.",
+    details: "Blends musical sequences with high-stakes action on Elegia as Uta's Uta Uta Fruit powers trap thousands of listeners while secrets about her past with Shanks come to light."
+  }
+];
 ."
   }
 ];
