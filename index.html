@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.88);
+      --card-bg: #1e293b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #f59e0b;
@@ -27,53 +27,13 @@
       color: var(--text-main);
       padding: 2rem 1.5rem;
       line-height: 1.5;
-      position: relative;
       min-height: 100vh;
-    }
-
-    /* Background Video + Readability Overlay (Zero Blur) */
-    .bg-video-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      background: var(--bg);
-      filter: none;
-      backdrop-filter: none;
-    }
-
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: blur(0px) saturate(0.95);
-      backdrop-filter: none;
-      transform: scale(1.02);
-    }
-
-    .bg-video-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      filter: none;
-      backdrop-filter: none;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.72) 0%,
-        rgba(15, 23, 42, 0.82) 55%,
-        rgba(15, 23, 42, 0.90) 100%
-      );
     }
 
     header {
       max-width: 1200px;
       margin: 0 auto 2.5rem;
       text-align: center;
-      position: relative;
-      z-index: 1;
     }
 
     header h1 {
@@ -94,7 +54,7 @@
       gap: 0.45rem;
       margin-top: 0.9rem;
       padding: 0.35rem 1rem;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 999px;
       font-size: 0.82rem;
@@ -129,15 +89,10 @@
       gap: 1.5rem;
       max-width: 1200px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     .movie-card {
       background: var(--card-bg);
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -168,8 +123,6 @@
       align-items: flex-end;
       overflow: hidden;
       background: linear-gradient(135deg, #1d4ed8, #0f172a);
-      filter: none;
-      backdrop-filter: none;
     }
 
     .b-gold { background: linear-gradient(135deg, #b45309, #f59e0b); }
@@ -187,8 +140,6 @@
       object-fit: cover;
       object-position: center 20%;
       z-index: 1;
-      filter: none;
-      backdrop-filter: none;
       transition: transform 0.3s ease;
     }
 
@@ -285,8 +236,6 @@
       text-align: center;
       font-size: 0.85rem;
       color: var(--text-muted);
-      position: relative;
-      z-index: 1;
     }
 
     footer span {
@@ -302,26 +251,11 @@
       header h1 {
         font-size: 1.8rem;
       }
-
-      .movie-card {
-        filter: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(30, 41, 59, 0.94);
-      }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- Background Animation Video -->
-  <div class="bg-video-wrap" aria-hidden="true">
-    <video class="bg-video" autoplay loop muted playsinline preload="metadata">
-      <source src="videos/bg-anim.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="bg-video-scrim" aria-hidden="true"></div>
 
   <header>
     <h1>One Piece Theatrical Movies</h1>
@@ -340,63 +274,47 @@
 
   <script src="movies.js"></script>
   <script>
-    const gridEl = document.getElementById("movieGrid");
-    if (gridEl && typeof MOVIES !== "undefined" && Array.isArray(MOVIES)) {
-      gridEl.innerHTML = MOVIES.map((movie) => `
-        <article class="movie-card">
-          <a href="movie.html?id=${movie.id}" class="card-link">
-            <div class="banner ${movie.bannerClass}">
-              <img src="${movie.image}" alt="${movie.title}">
-              <span class="year-badge">${movie.year}</span>
-              <div class="banner-overlay">
-                <span class="banner-num">${movie.num}</span>
-                <span class="banner-title">${movie.bannerTitle}</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <div>
-                <h2>${movie.title}</h2>
-                <p>${movie.summary}</p>
-              </div>
-              <span class="tag">${movie.saga}</span>
-            </div>
-          </a>
-        </article>
-      `).join("");
+    (function () {
+      const gridEl = document.getElementById("movieGrid");
+      if (!gridEl || typeof MOVIES === "undefined" || !Array.isArray(MOVIES)) {
+        return;
+      }
 
-      gridEl.querySelectorAll(".banner img").forEach((img) => {
-        img.addEventListener("error", () => {
+      gridEl.innerHTML = MOVIES.map(function (movie) {
+        return (
+          '<article class="movie-card">' +
+            '<a href="movie.html?id=' + movie.id + '" class="card-link">' +
+              '<div class="banner ' + movie.bannerClass + '">' +
+                '<img src="' + movie.image + '" alt="' + movie.title + '" class="card-poster">' +
+                '<span class="year-badge">' + movie.year + "</span>" +
+                '<div class="banner-overlay">' +
+                  '<span class="banner-num">' + movie.num + "</span>" +
+                  '<span class="banner-title">' + movie.bannerTitle + "</span>" +
+                "</div>" +
+              "</div>" +
+              '<div class="card-body">' +
+                "<div>" +
+                  "<h2>" + movie.title + "</h2>" +
+                  "<p>" + movie.summary + "</p>" +
+                "</div>" +
+                '<span class="tag">' + movie.saga + "</span>" +
+              "</div>" +
+            "</a>" +
+          "</article>"
+        );
+      }).join("");
+
+      gridEl.querySelectorAll(".card-poster").forEach(function (img) {
+        img.addEventListener("error", function () {
           img.style.display = "none";
         });
       });
-    }
+    })();
   </script>
   <script src="ambience.js" defer></script>
 </body>
 </html>
-          <div>
-            <h2>Chopper's Kingdom on the Island of Strange Animals</h2>
-            <p>Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.</p>
-          </div>
-          <span class="tag">Grand Line</span>
-        </div>
-      </a>
-    </article>
-
-    <!-- MOVIE 04 -->
-    <article class="movie-card">
-      <a href="movie.html?id=4" class="card-link">
-        <div class="banner b-red">
-          <img src="images/movie-04.jpg" alt="Dead End Adventure" onerror="this.style.display='none'">
-          <span class="year-badge">2003</span>
-          <div class="banner-overlay">
-            <span class="banner-num">Movie 04</span>
-            <span class="banner-title">Dead End Race</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2>Dead End Adventure</h2>
+>Dead End Adventure</h2>
             <p>The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.</p>
           </div>
           <span class="tag">Grand Line</span>
