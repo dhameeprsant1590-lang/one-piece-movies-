@@ -240,6 +240,9 @@ const MOVIES = [
     details: "Blends musical sequences with high-stakes action on Elegia as Uta's Uta Uta Fruit powers trap thousands of listeners while secrets about her past with Shanks come to light."
   }
 ];
+."
+  }
+];
     (nextMovie ? nextMovie.num + ": " + nextMovie.bannerTitle : "Next") + " &rarr;" +
         "</a>";
     })();
