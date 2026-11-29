@@ -40,7 +40,7 @@
       await audio.play();
       saveTimestamp();
     } catch (_) {
-      // Browser may wait for a tap if autoplay is blocked
+      // Waits for user gesture if browser blocks autoplay
     }
   }
 
@@ -56,10 +56,14 @@
     window.addEventListener(evt, unlockAudio, { passive: true });
   });
 
-  // Resume when returning via mobile Back button (including bfcache restores)
   window.addEventListener("pageshow", (event) => {
     const latestSaved = parseFloat(sessionStorage.getItem(STORAGE_KEY_TIME) || "0");
-    if (Number.isFinite(latestSaved) && latestSaved > 0 && Number.isFinite(audio.duration) && audio.duration > 0) {
+    if (
+      Number.isFinite(latestSaved) &&
+      latestSaved > 0 &&
+      Number.isFinite(audio.duration) &&
+      audio.duration > 0
+    ) {
       const targetTime = latestSaved % audio.duration;
       if (Math.abs(audio.currentTime - targetTime) > 1.5) {
         try {
