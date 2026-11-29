@@ -12,6 +12,7 @@ const MOVIES = [
     villain: "El Drago",
     image: "images/movie-01.jpg",
     bannerClass: "b-gold",
+    trailerId: "HXY6cxtNIJc",
     summary: "The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.",
     details: "Following the first major arc of the anime, Luffy, Zoro, Nami, and Usopp get drawn into a treasure hunt against El Drago and the Ganzo Pirates. It's a fast-paced, nostalgic adventure that captures early East Blue crew dynamics."
   },
@@ -28,6 +29,7 @@ const MOVIES = [
     villain: "Bear King",
     image: "images/movie-02.jpg",
     bannerClass: "b-ocean",
+    trailerId: "rcC5rUEVBZ0",
     summary: "The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.",
     details: "After the Going Merry is stolen by the Thief Brothers, the crew tracks it to Clockwork Island—a giant fortress powered by clockwork mechanics—and faces off against the Trump Siblings and their boss, Bear King."
   },
@@ -44,6 +46,7 @@ const MOVIES = [
     villain: "Count Butler",
     image: "images/movie-03.jpg",
     bannerClass: "b-teal",
+    trailerId: "V4L2WpS3L4c",
     summary: "Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.",
     details: "Separated from the rest of the Straw Hats in a storm, Chopper washes ashore on Crown Island and is mistaken for the island's prophesied animal king while greedy poachers plot to steal the island's Horn Power."
   },
@@ -60,6 +63,7 @@ const MOVIES = [
     villain: "Gasparde",
     image: "images/movie-04.jpg",
     bannerClass: "b-red",
+    trailerId: "EGqg04ccZpQ",
     summary: "The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.",
     details: "Widely praised as the turning point where One Piece movies became longer, darker, and more ambitious, Dead End Adventure pits the crew against ruthless bounty hunters, rival pirates, and former Marine Gasparde."
   },
@@ -76,6 +80,7 @@ const MOVIES = [
     villain: "Saga",
     image: "images/movie-05.jpg",
     bannerClass: "b-purple",
+    trailerId: "-3ean_Qphxc",
     summary: "Zoro encounters a cursed sword and an old friend, putting his loyalty to the Straw Hats to the test.",
     details: "On Asuka Island, Zoro reunites with his childhood friend Saga, who has fallen under the control of the Seven Star Sword—forcing Luffy and the crew into a high-stakes showdown."
   },
@@ -92,6 +97,7 @@ const MOVIES = [
     villain: "Baron Omatsuri",
     image: "images/movie-06.jpg",
     bannerClass: "b-dark",
+    trailerId: "kRTXAVrj0H0",
     summary: "The crew visits a resort island and accepts a series of challenges, but the island's cheerful appearance hides a dark mystery.",
     details: "Directed by Mamoru Hosoda, this film stands out for its distinct visual style and psychological tension as Baron Omatsuri uses sinister trials to fracture trust among the Straw Hats."
   },
@@ -108,6 +114,7 @@ const MOVIES = [
     villain: "Ratchet",
     image: "images/movie-07.jpg",
     bannerClass: "b-gold",
+    trailerId: "b5uZKbrKnLE",
     summary: "The Straw Hats discover a strange island, solve mysteries, and uncover the secrets of its mechanical castle.",
     details: "Lured by a treasure chest containing a golden crown, the crew heads to Mecha Island and clashes with Ratchet, an inventor trying to awaken an ancient giant mechanical soldier."
   },
@@ -124,6 +131,7 @@ const MOVIES = [
     villain: "Crocodile",
     image: "images/movie-08.jpg",
     bannerClass: "b-gold",
+    trailerId: "uh73scyyn2M",
     summary: "A retelling of the Alabasta saga, as Vivi and the Straw Hats fight to save her kingdom from Crocodile.",
     details: "Condenses the Alabasta arc into a theatrical feature with updated animation and a few notable twists—such as Robin and Chopper already being part of the crew during the journey across the desert."
   },
@@ -140,6 +148,7 @@ const MOVIES = [
     villain: "Wapol",
     image: "images/movie-09.jpg",
     bannerClass: "b-teal",
+    trailerId: "MrJpZZYdhrU",
     summary: "An alternate retelling of the Drum Island arc, with Chopper joining the Straw Hats in a different version of the story.",
     details: "Reimagines the Drum Island story with appearances from characters who hadn't joined yet in the original timeline—including Franky and the Thousand Sunny."
   },
@@ -156,6 +165,7 @@ const MOVIES = [
     villain: "Shiki the Golden Lion",
     image: "images/movie-10.jpg",
     bannerClass: "b-red",
+    trailerId: "3n58UPvcD7I",
     summary: "Legendary pirate Shiki threatens the East Blue, and Luffy's crew must stop his plan before disaster strikes.",
     details: "Written and story-supervised by Eiichiro Oda, Strong World brings back Shiki—a rival from Gol D. Roger's era—who kidnaps Nami and unleashes mutated beasts across the East Blue."
   },
@@ -172,6 +182,7 @@ const MOVIES = [
     villain: "Shuzo",
     image: "images/movie-11.jpg",
     bannerClass: "b-ocean",
+    trailerId: "oCFO2Nk6DDE",
     summary: "Luffy loses his treasured Straw Hat and embarks on a chase to retrieve it in this short 3D adventure.",
     details: "A lively 30-minute CGI short where a giant eagle snatches Luffy's straw hat, sparking a frantic pursuit across islands and a clash with a flamboyant pirate hunter."
   },
@@ -188,6 +199,7 @@ const MOVIES = [
     villain: "Zephyr (Z)",
     image: "images/movie-12.jpg",
     bannerClass: "b-dark",
+    trailerId: "1gGt1Mg_zSo",
     summary: "The Straw Hats confront former Marine Admiral Z, who plans to wipe out pirates using powerful weapons.",
     details: "Set in the New World, Film Z delivers one of the most emotional antagonists in the franchise as former Admiral Zephyr wields Dyna Stones to destroy the New World's End Points."
   },
@@ -204,6 +216,7 @@ const MOVIES = [
     villain: "Gild Tesoro",
     image: "images/movie-13.jpg",
     bannerClass: "b-gold",
+    trailerId: "NmyGak3l12Y",
     summary: "The Straw Hats visit Gran Tesoro, a gigantic entertainment city ruled by the powerful casino king Gild Tesoro.",
     details: "A flashy casino heist and spectacle film aboard the world's largest independent nation of gold, where Gild Tesoro's Gol Gol Fruit controls everything around him."
   },
@@ -220,6 +233,7 @@ const MOVIES = [
     villain: "Douglas Bullet",
     image: "images/movie-14.jpg",
     bannerClass: "b-purple",
+    trailerId: "S8_YwFLCh4U",
     summary: "Pirates from all over the world gather for the Pirate Festival, where the hunt for a treasure leads to a huge battle.",
     details: "Celebrates One Piece's 20th anime anniversary with massive fan-service matchups, Warlords, Marines, Supernovas, and a battle against former Roger Pirate crewmate Douglas Bullet."
   },
@@ -236,7 +250,11 @@ const MOVIES = [
     villain: "Uta / Tot Musica",
     image: "images/movie-15.jpg",
     bannerClass: "b-red",
+    trailerId: "eU0i7L3cakI",
     summary: "The Straw Hats attend the concert of Uta, a world-famous singer whose connection to Shanks reveals a major secret.",
     details: "Blends musical sequences with high-stakes action on Elegia as Uta's Uta Uta Fruit powers trap thousands of listeners while secrets about her past with Shanks come to light."
+  }
+];
+."
   }
 ];
