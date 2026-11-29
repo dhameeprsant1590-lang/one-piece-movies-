@@ -1,373 +1,246 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Movie Details — One Piece Collection</title>
-
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.88);
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --accent: #f59e0b;
-      --border: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      padding: 2rem 1.25rem 4.5rem;
-      line-height: 1.6;
-      position: relative;
-      min-height: 100vh;
-    }
-
-    /* Background Animation Video (Zero Blur) */
-    .bg-video-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      background: var(--bg);
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      transform: scale(1.02);
-    }
-
-    .bg-video-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.72) 0%,
-        rgba(15, 23, 42, 0.82) 55%,
-        rgba(15, 23, 42, 0.90) 100%
-      );
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn.disabled {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .detail-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    .hero-banner {
-      position: relative;
-      height: 290px;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1d4ed8, #0f172a);
-    }
-
-    .b-gold { background: linear-gradient(135deg, #b45309, #f59e0b); }
-    .b-red { background: linear-gradient(135deg, #991b1b, #ef4444); }
-    .b-purple { background: linear-gradient(135deg, #581c87, #9333ea); }
-    .b-teal { background: linear-gradient(135deg, #115e59, #14b8a6); }
-    .b-ocean { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
-    .b-dark { background: linear-gradient(135deg, #1f2937, #4b5563); }
-
-    .hero-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      z-index: 1;
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(15, 23, 42, 0.95) 8%,
-        rgba(15, 23, 42, 0.35) 60%,
-        transparent 100%
-      );
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      padding: 1.5rem;
-      width: 100%;
-    }
-
-    .hero-num {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .hero-content h1 {
-      font-size: 1.8rem;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .detail-body {
-      padding: 1.65rem;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .meta-box {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-    }
-
-    .meta-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      color: var(--text-main);
-      margin-bottom: 0.45rem;
-    }
-
-    .synopsis {
-      color: var(--text-main);
-      font-size: 0.98rem;
-    }
-
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-      gap: 1rem;
-    }
-
-    .not-found {
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-    }
-
-    .not-found h2 {
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 1.25rem 1rem 4.5rem;
-      }
-
-      .hero-banner {
-        height: 210px;
-      }
-
-      .hero-content h1 {
-        font-size: 1.35rem;
-      }
-
-      .detail-body {
-        padding: 1.25rem;
-      }
-
-      .detail-card,
-      .btn {
-        background: rgba(30, 41, 59, 0.94);
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Background Animation Video -->
-  <div class="bg-video-wrap" aria-hidden="true">
-    <video class="bg-video" autoplay loop muted playsinline preload="metadata">
-      <source src="videos/bg-anim.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="bg-video-scrim" aria-hidden="true"></div>
-
-  <div class="container">
-    <div class="top-bar">
-      <a href="index.html" class="btn">&larr; Back to All Movies</a>
-    </div>
-
-    <article class="detail-card" id="movieDetail"></article>
-
-    <div class="nav-footer" id="prevNextBar"></div>
-  </div>
-
-  <script src="movies.js"></script>
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const movieId = Number(params.get("id"));
-      const list = typeof MOVIES !== "undefined" && Array.isArray(MOVIES) ? MOVIES : [];
-      const movieIndex = list.findIndex(function (m) { return m.id === movieId; });
-      const detailEl = document.getElementById("movieDetail");
-      const navBarEl = document.getElementById("prevNextBar");
-
-      if (!list.length) {
-        document.title = "Data Error — One Piece Movies";
-        detailEl.innerHTML =
-          '<div class="not-found">' +
-            "<h2>Could Not Load Movies Data</h2>" +
-            '<p style="color: var(--text-muted); margin-bottom: 1.25rem;">Check <code>movies.js</code> in the same folder.</p>' +
-            '<a href="index.html" class="btn">Return to Collection</a>' +
-          "</div>";
-        return;
-      }
-
-      if (movieIndex === -1) {
-        document.title = "Movie Not Found — One Piece Movies";
-        detailEl.innerHTML =
-          '<div class="not-found">' +
-            "<h2>Movie Not Found</h2>" +
-            '<p style="color: var(--text-muted); margin-bottom: 1.25rem;">Select a movie from the main collection.</p>' +
-            '<a href="index.html" class="btn">Return to Collection</a>' +
-          "</div>";
-        return;
-      }
-
-      const movie = list[movieIndex];
-      document.title = movie.title + " (" + movie.year + ") — One Piece Movies";
-
-      detailEl.innerHTML =
-        '<div class="hero-banner ' + movie.bannerClass + '">' +
-          '<img src="' + movie.image + '" alt="' + movie.title + '" id="heroPosterImg">' +
-          '<div class="hero-content">' +
-            '<span class="hero-num">' + movie.num + " &bull; " + movie.year + "</span>" +
-            "<h1>" + movie.title + "</h1>" +
-          "</div>" +
-        "</div>" +
-        '<div class="detail-body">' +
-          '<div class="meta-grid">' +
-            '<div class="meta-box"><span class="meta-label">Release Year</span><span class="meta-value">' + movie.year + "</span></div>" +
-            '<div class="meta-box"><span class="meta-label">Era / Saga</span><span class="meta-value">' + movie.saga + "</span></div>" +
-            '<div class="meta-box"><span class="meta-label">Banner Title</span><span class="meta-value">' + movie.bannerTitle + "</span></div>" +
-          "</div>" +
-          '<h2 class="section-title">Overview</h2>' +
-          '<p class="synopsis">' + movie.summary + "</p>" +
-        "</div>";
-
-      const heroImg = document.getElementById("heroPosterImg");
-      if (heroImg) {
-        heroImg.addEventListener("error", function () {
-          heroImg.style.display = "none";
-        });
-      }
-
-      const prevMovie = movieIndex > 0 ? list[movieIndex - 1] : null;
-      const nextMovie = movieIndex < list.length - 1 ? list[movieIndex + 1] : null;
-
-      navBarEl.innerHTML =
-        '<a href="' + (prevMovie ? "movie.html?id=" + prevMovie.id : "#") + '" class="btn ' + (prevMovie ? "" : "disabled") + '">' +
-          "&larr; " + (prevMovie ? prevMovie.num + ": " + prevMovie.bannerTitle : "Previous") +
-        "</a>" +
-        '<a href="' + (nextMovie ? "movie.html?id=" + nextMovie.id : "#") + '" class="btn ' + (nextMovie ? "" : "disabled") + '">' +
-          (nextMovie ? nextMovie.num + ": " + nextMovie.bannerTitle : "Next") + " &rarr;" +
+const MOVIES = [
+  {
+    id: 1,
+    num: "Movie 01",
+    bannerTitle: "Woonan's Gold",
+    title: "One Piece: The Movie",
+    year: 2000,
+    runtime: "51 min",
+    saga: "East Blue",
+    canon: "Non-Canon",
+    director: "Junji Shimizu",
+    villain: "El Drago",
+    image: "images/movie-01.jpg",
+    bannerClass: "b-gold",
+    summary: "The Straw Hats encounter the legend of Woonan, a pirate said to have collected a huge amount of gold and hidden it on a mysterious island.",
+    details: "Following the first major arc of the anime, Luffy, Zoro, Nami, and Usopp get drawn into a treasure hunt against El Drago and the Ganzo Pirates. It's a fast-paced, nostalgic adventure that captures early East Blue crew dynamics."
+  },
+  {
+    id: 2,
+    num: "Movie 02",
+    bannerTitle: "Clockwork Island",
+    title: "Clockwork Island Adventure",
+    year: 2001,
+    runtime: "55 min",
+    saga: "East Blue",
+    canon: "Non-Canon",
+    director: "Atsuji Shimizu",
+    villain: "Bear King",
+    image: "images/movie-02.jpg",
+    bannerClass: "b-ocean",
+    summary: "The Straw Hats race to recover their stolen ship and rescue Nami from the Trump Siblings on a mechanical island.",
+    details: "After the Going Merry is stolen by the Thief Brothers, the crew tracks it to Clockwork Island—a giant fortress powered by clockwork mechanics—and faces off against the Trump Siblings and their boss, Bear King."
+  },
+  {
+    id: 3,
+    num: "Movie 03",
+    bannerTitle: "Animal Kingdom",
+    title: "Chopper's Kingdom on the Island of Strange Animals",
+    year: 2002,
+    runtime: "56 min",
+    saga: "Grand Line",
+    canon: "Non-Canon",
+    director: "Atsuji Shimizu",
+    villain: "Count Butler",
+    image: "images/movie-03.jpg",
+    bannerClass: "b-teal",
+    summary: "Chopper is unexpectedly crowned king of an island inhabited by unusual animals while the crew searches for treasure.",
+    details: "Separated from the rest of the Straw Hats in a storm, Chopper washes ashore on Crown Island and is mistaken for the island's prophesied animal king while greedy poachers plot to steal the island's Horn Power."
+  },
+  {
+    id: 4,
+    num: "Movie 04",
+    bannerTitle: "Dead End Race",
+    title: "Dead End Adventure",
+    year: 2003,
+    runtime: "95 min",
+    saga: "Grand Line",
+    canon: "Non-Canon",
+    director: "Konosuke Uda",
+    villain: "Gasparde",
+    image: "images/movie-04.jpg",
+    bannerClass: "b-red",
+    summary: "The Straw Hats enter a dangerous pirate race for a massive prize, but the competition hides a sinister plan.",
+    details: "Widely praised as the turning point where One Piece movies became longer, darker, and more ambitious, Dead End Adventure pits the crew against ruthless bounty hunters, rival pirates, and former Marine Gasparde."
+  },
+  {
+    id: 5,
+    num: "Movie 05",
+    bannerTitle: "Cursed Sword",
+    title: "The Cursed Holy Sword",
+    year: 2004,
+    runtime: "95 min",
+    saga: "Grand Line",
+    canon: "Non-Canon",
+    director: "Kazuhisa Takenouchi",
+    villain: "Saga",
+    image: "images/movie-05.jpg",
+    bannerClass: "b-purple",
+    summary: "Zoro encounters a cursed sword and an old friend, putting his loyalty to the Straw Hats to the test.",
+    details: "On Asuka Island, Zoro reunites with his childhood friend Saga, who has fallen under the control of the Seven Star Sword—forcing Luffy and the crew into a high-stakes showdown."
+  },
+  {
+    id: 6,
+    num: "Movie 06",
+    bannerTitle: "Secret Island",
+    title: "Baron Omatsuri and the Secret Island",
+    year: 2005,
+    runtime: "91 min",
+    saga: "Grand Line",
+    canon: "Non-Canon",
+    director: "Mamoru Hosoda",
+    villain: "Baron Omatsuri",
+    image: "images/movie-06.jpg",
+    bannerClass: "b-dark",
+    summary: "The crew visits a resort island and accepts a series of challenges, but the island's cheerful appearance hides a dark mystery.",
+    details: "Directed by Mamoru Hosoda, this film stands out for its distinct visual style and psychological tension as Baron Omatsuri uses sinister trials to fracture trust among the Straw Hats."
+  },
+  {
+    id: 7,
+    num: "Movie 07",
+    bannerTitle: "Karakuri Castle",
+    title: "The Giant Mechanical Soldier of Karakuri Castle",
+    year: 2006,
+    runtime: "94 min",
+    saga: "Grand Line",
+    canon: "Non-Canon",
+    director: "Konosuke Uda",
+    villain: "Ratchet",
+    image: "images/movie-07.jpg",
+    bannerClass: "b-gold",
+    summary: "The Straw Hats discover a strange island, solve mysteries, and uncover the secrets of its mechanical castle.",
+    details: "Lured by a treasure chest containing a golden crown, the crew heads to Mecha Island and clashes with Ratchet, an inventor trying to awaken an ancient giant mechanical soldier."
+  },
+  {
+    id: 8,
+    num: "Movie 08",
+    bannerTitle: "Desert Princess",
+    title: "Episode of Alabasta: The Desert Princess and the Pirates",
+    year: 2007,
+    runtime: "90 min",
+    saga: "Alabasta Saga",
+    canon: "Retelling (Non-Canon Changes)",
+    director: "Takahiro Imamura",
+    villain: "Crocodile",
+    image: "images/movie-08.jpg",
+    bannerClass: "b-gold",
+    summary: "A retelling of the Alabasta saga, as Vivi and the Straw Hats fight to save her kingdom from Crocodile.",
+    details: "Condenses the Alabasta arc into a theatrical feature with updated animation and a few notable twists—such as Robin and Chopper already being part of the crew during the journey across the desert."
+  },
+  {
+    id: 9,
+    num: "Movie 09",
+    bannerTitle: "Miracle Sakura",
+    title: "Episode of Chopper Plus: Bloom in the Winter, Miracle Sakura",
+    year: 2008,
+    runtime: "113 min",
+    saga: "Drum Island",
+    canon: "Alternate Retelling",
+    director: "Atsuji Shimizu",
+    villain: "Wapol",
+    image: "images/movie-09.jpg",
+    bannerClass: "b-teal",
+    summary: "An alternate retelling of the Drum Island arc, with Chopper joining the Straw Hats in a different version of the story.",
+    details: "Reimagines the Drum Island story with appearances from characters who hadn't joined yet in the original timeline—including Franky and the Thousand Sunny."
+  },
+  {
+    id: 10,
+    num: "Movie 10",
+    bannerTitle: "Strong World",
+    title: "One Piece Film: Strong World",
+    year: 2009,
+    runtime: "115 min",
+    saga: "Pre-Timeskip",
+    canon: "Non-Canon (Created w/ Oda)",
+    director: "Munehisa Sakai",
+    villain: "Shiki the Golden Lion",
+    image: "images/movie-10.jpg",
+    bannerClass: "b-red",
+    summary: "Legendary pirate Shiki threatens the East Blue, and Luffy's crew must stop his plan before disaster strikes.",
+    details: "Written and story-supervised by Eiichiro Oda, Strong World brings back Shiki—a rival from Gol D. Roger's era—who kidnaps Nami and unleashes mutated beasts across the East Blue."
+  },
+  {
+    id: 11,
+    num: "Movie 11",
+    bannerTitle: "Straw Hat Chase",
+    title: "One Piece 3D: Straw Hat Chase",
+    year: 2011,
+    runtime: "30 min",
+    saga: "3D Short Film",
+    canon: "Non-Canon",
+    director: "Hiroyuki Sato",
+    villain: "Shuzo",
+    image: "images/movie-11.jpg",
+    bannerClass: "b-ocean",
+    summary: "Luffy loses his treasured Straw Hat and embarks on a chase to retrieve it in this short 3D adventure.",
+    details: "A lively 30-minute CGI short where a giant eagle snatches Luffy's straw hat, sparking a frantic pursuit across islands and a clash with a flamboyant pirate hunter."
+  },
+  {
+    id: 12,
+    num: "Movie 12",
+    bannerTitle: "Film Z",
+    title: "One Piece Film: Z",
+    year: 2012,
+    runtime: "108 min",
+    saga: "New World",
+    canon: "Non-Canon (Oda Supervised)",
+    director: "Tatsuya Nagamine",
+    villain: "Zephyr (Z)",
+    image: "images/movie-12.jpg",
+    bannerClass: "b-dark",
+    summary: "The Straw Hats confront former Marine Admiral Z, who plans to wipe out pirates using powerful weapons.",
+    details: "Set in the New World, Film Z delivers one of the most emotional antagonists in the franchise as former Admiral Zephyr wields Dyna Stones to destroy the New World's End Points."
+  },
+  {
+    id: 13,
+    num: "Movie 13",
+    bannerTitle: "Film Gold",
+    title: "One Piece Film: Gold",
+    year: 2016,
+    runtime: "120 min",
+    saga: "New World",
+    canon: "Non-Canon (Oda Supervised)",
+    director: "Hiroaki Miyamoto",
+    villain: "Gild Tesoro",
+    image: "images/movie-13.jpg",
+    bannerClass: "b-gold",
+    summary: "The Straw Hats visit Gran Tesoro, a gigantic entertainment city ruled by the powerful casino king Gild Tesoro.",
+    details: "A flashy casino heist and spectacle film aboard the world's largest independent nation of gold, where Gild Tesoro's Gol Gol Fruit controls everything around him."
+  },
+  {
+    id: 14,
+    num: "Movie 14",
+    bannerTitle: "Stampede",
+    title: "One Piece: Stampede",
+    year: 2019,
+    runtime: "101 min",
+    saga: "Pirate Festival",
+    canon: "Non-Canon (20th Anniversary)",
+    director: "Takashi Otsuka",
+    villain: "Douglas Bullet",
+    image: "images/movie-14.jpg",
+    bannerClass: "b-purple",
+    summary: "Pirates from all over the world gather for the Pirate Festival, where the hunt for a treasure leads to a huge battle.",
+    details: "Celebrates One Piece's 20th anime anniversary with massive fan-service matchups, Warlords, Marines, Supernovas, and a battle against former Roger Pirate crewmate Douglas Bullet."
+  },
+  {
+    id: 15,
+    num: "Movie 15",
+    bannerTitle: "Film Red",
+    title: "One Piece Film: Red",
+    year: 2022,
+    runtime: "115 min",
+    saga: "New World",
+    canon: "Non-Canon (Oda Supervised)",
+    director: "Goro Taniguchi",
+    villain: "Uta / Tot Musica",
+    image: "images/movie-15.jpg",
+    bannerClass: "b-red",
+    summary: "The Straw Hats attend the concert of Uta, a world-famous singer whose connection to Shanks reveals a major secret.",
+    details: "Blends musical sequences with high-stakes action on Elegia as Uta's Uta Uta Fruit powers trap thousands of listeners while secrets about her past with Shanks come to light."
+  }
+];
+    (nextMovie ? nextMovie.num + ": " + nextMovie.bannerTitle : "Next") + " &rarr;" +
         "</a>";
     })();
   </script>
