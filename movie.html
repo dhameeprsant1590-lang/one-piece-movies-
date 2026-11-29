@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.88);
+      --card-bg: #1e293b;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --accent: #f59e0b;
@@ -27,49 +27,10 @@
       color: var(--text-main);
       padding: 2rem 1.5rem;
       line-height: 1.6;
-      position: relative;
       min-height: 100vh;
-    }
-
-    /* Zero-blur full-bleed background trailer layer */
-    .bg-trailer-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      background-color: #0f172a;
-      filter: none;
-      backdrop-filter: none;
-    }
-
-    .bg-trailer-frame {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 100vw;
-      height: 56.25vw;
-      min-width: 177.77vh;
-      min-height: 100vh;
-      transform: translate(-50%, -50%);
-      border: 0;
-      filter: none;
-      backdrop-filter: none;
-    }
-
-    .bg-trailer-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: rgba(15, 23, 42, 0.55);
-      filter: none;
-      backdrop-filter: none;
     }
 
     .container {
-      position: relative;
-      z-index: 1;
       max-width: 900px;
       margin: 0 auto;
     }
@@ -142,7 +103,6 @@
       object-fit: cover;
       object-position: center 20%;
       z-index: 1;
-      filter: none;
     }
 
     .hero-banner::after {
@@ -193,7 +153,7 @@
     }
 
     .meta-box {
-      background: rgba(15, 23, 42, 0.9);
+      background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.85rem 1rem;
@@ -268,17 +228,6 @@
   </style>
 </head>
 <body>
-  <div class="bg-trailer-wrap" aria-hidden="true">
-    <iframe
-      id="bgTrailerFrame"
-      class="bg-trailer-frame"
-      title="Movie Background Trailer"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
-  </div>
-  <div class="bg-trailer-scrim" aria-hidden="true"></div>
-
   <div class="container">
     <div class="top-bar">
       <a href="index.html" class="btn">&larr; Back to All Movies</a>
@@ -298,13 +247,9 @@
       const movieIndex = list.findIndex(function (m) { return m.id === movieId; });
       const detailEl = document.getElementById("movieDetail");
       const navBarEl = document.getElementById("prevNextBar");
-      const trailerFrame = document.getElementById("bgTrailerFrame");
 
       if (!list.length) {
         document.title = "Data Error — One Piece Collection";
-        if (trailerFrame) {
-          trailerFrame.removeAttribute("src");
-        }
         detailEl.innerHTML =
           '<div class="not-found">' +
             "<h2>Could Not Load Movies Data</h2>" +
@@ -316,9 +261,6 @@
 
       if (movieIndex === -1) {
         document.title = "Movie Not Found — One Piece Collection";
-        if (trailerFrame) {
-          trailerFrame.removeAttribute("src");
-        }
         detailEl.innerHTML =
           '<div class="not-found">' +
             "<h2>Movie Not Found</h2>" +
@@ -330,14 +272,6 @@
 
       const movie = list[movieIndex];
       document.title = movie.title + " (" + movie.year + ") — One Piece Collection";
-
-      if (trailerFrame && movie.trailerId) {
-        const tid = encodeURIComponent(movie.trailerId);
-        trailerFrame.src =
-          "https://www.youtube.com/embed/" + tid +
-          "?autoplay=1&mute=1&loop=1&playlist=" + tid +
-          "&controls=0&modestbranding=1&playsinline=1&rel=0";
-      }
 
       detailEl.innerHTML =
         '<div class="hero-banner ' + movie.bannerClass + '">' +
@@ -360,6 +294,31 @@
           '<p class="synopsis">' + movie.summary + "</p>" +
           '<h2 class="section-title">About This Film</h2>' +
           '<p class="extra-notes">' + movie.details + "</p>" +
+        "</div>";
+
+      const heroImg = document.getElementById("heroPosterImg");
+      if (heroImg) {
+        heroImg.addEventListener("error", function () {
+          heroImg.style.display = "none";
+        });
+      }
+
+      const prevMovie = movieIndex > 0 ? list[movieIndex - 1] : null;
+      const nextMovie = movieIndex < list.length - 1 ? list[movieIndex + 1] : null;
+
+      navBarEl.innerHTML =
+        '<a href="' + (prevMovie ? "movie.html?id=" + prevMovie.id : "#") + '" class="btn ' + (prevMovie ? "" : "disabled") + '">' +
+          "&larr; " + (prevMovie ? prevMovie.num + ": " + prevMovie.bannerTitle : "Previous") +
+        "</a>" +
+        '<a href="' + (nextMovie ? "movie.html?id=" + nextMovie.id : "#") + '" class="btn ' + (nextMovie ? "" : "disabled") + '">' +
+          (nextMovie ? nextMovie.num + ": " + nextMovie.bannerTitle : "Next") + " &rarr;" +
+        "</a>";
+    })();
+  </script>
+  <script src="ambience.js" defer></script>
+</body>
+</html>
+">' + movie.details + "</p>" +
         "</div>";
 
       const heroImg = document.getElementById("heroPosterImg");
