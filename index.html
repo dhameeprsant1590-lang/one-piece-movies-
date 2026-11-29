@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One Piece Movies Collection</title>
+  <title>One Piece Movies (1–15)</title>
 
   <style>
     :root {
       --bg: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.88);
+      --card-bg: #1e293b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #f59e0b;
@@ -25,151 +25,58 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
-      padding: 2rem 1.5rem;
+      padding: 2rem 1.25rem;
       line-height: 1.5;
-      position: relative;
-      min-height: 100vh;
-    }
-
-    /* Background Video + Readability Overlay (Zero Blur) */
-    .bg-video-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      background: var(--bg);
-      filter: none;
-      backdrop-filter: none;
-    }
-
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: none;
-      backdrop-filter: none;
-      transform: scale(1.02);
-    }
-
-    .bg-video-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      filter: none;
-      backdrop-filter: none;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.72) 0%,
-        rgba(15, 23, 42, 0.82) 55%,
-        rgba(15, 23, 42, 0.90) 100%
-      );
     }
 
     header {
       max-width: 1200px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 2rem;
       text-align: center;
-      position: relative;
-      z-index: 1;
     }
 
     header h1 {
-      font-size: 2.25rem;
+      font-size: 2rem;
       color: var(--accent);
-      letter-spacing: 0.5px;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     header p {
       color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    .curator-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.9rem;
-      padding: 0.35rem 1rem;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(245, 158, 11, 0.08);
-      letter-spacing: 0.3px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .curator-badge:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .curator-badge .dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .curator-badge strong {
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      font-size: 0.98rem;
     }
 
     .movie-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.35rem;
       max-width: 1200px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     .movie-card {
       background: var(--card-bg);
-      filter: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .movie-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      transform: translateY(-4px);
       border-color: var(--accent);
-    }
-
-    .card-link {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
     }
 
     .banner {
       position: relative;
-      height: 165px;
+      height: 155px;
       width: 100%;
       display: flex;
       align-items: flex-end;
       overflow: hidden;
       background: linear-gradient(135deg, #1d4ed8, #0f172a);
-      filter: none;
-      backdrop-filter: none;
     }
 
     .b-gold { background: linear-gradient(135deg, #b45309, #f59e0b); }
@@ -187,13 +94,6 @@
       object-fit: cover;
       object-position: center 20%;
       z-index: 1;
-      filter: none;
-      backdrop-filter: none;
-      transition: transform 0.3s ease;
-    }
-
-    .movie-card:hover .banner img {
-      transform: scale(1.05);
     }
 
     .banner::after {
@@ -202,8 +102,8 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(15, 23, 42, 0.92) 5%,
-        rgba(15, 23, 42, 0.2) 60%,
+        rgba(15, 23, 42, 0.92) 10%,
+        rgba(15, 23, 42, 0.25) 65%,
         transparent 100%
       );
       z-index: 2;
@@ -218,10 +118,10 @@
     }
 
     .banner-num {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       color: var(--accent);
       display: block;
     }
@@ -247,27 +147,27 @@
     }
 
     .card-body {
-      padding: 1.15rem;
+      padding: 1.1rem;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 0.85rem;
     }
 
     .card-body h2 {
-      font-size: 1.02rem;
-      margin-bottom: 0.45rem;
+      font-size: 1rem;
       color: var(--text-main);
+      margin-bottom: 0.35rem;
     }
 
     .card-body p {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
     .tag {
       display: inline-block;
-      margin-top: 0.9rem;
       font-size: 0.72rem;
       font-weight: 600;
       color: #cbd5e1;
@@ -276,108 +176,53 @@
       border-radius: 6px;
       align-self: flex-start;
     }
-
-    footer {
-      max-width: 1200px;
-      margin: 3rem auto 0.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      position: relative;
-      z-index: 1;
-    }
-
-    footer span {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 1.25rem 1rem;
-      }
-
-      header h1 {
-        font-size: 1.8rem;
-      }
-
-      .movie-card {
-        filter: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(30, 41, 59, 0.94);
-      }
-    }
   </style>
 </head>
-
 <body>
-
-  <!-- Background Animation Video -->
-  <div class="bg-video-wrap" aria-hidden="true">
-    <video class="bg-video" autoplay loop muted playsinline preload="metadata">
-      <source src="videos/bg-anim.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="bg-video-scrim" aria-hidden="true"></div>
-
   <header>
-    <h1>One Piece Theatrical Movies</h1>
-    <p>Complete filmography from East Blue to the New World — 15 Movies</p>
-    <div class="curator-badge">
-      <span class="dot"></span>
-      <span>Listed by <strong>Prashant S.</strong></span>
-    </div>
+    <h1>One Piece Movies Collection</h1>
+    <p>All 15 theatrical movies with banners and titles</p>
   </header>
 
   <main class="movie-grid" id="movieGrid"></main>
 
-  <footer>
-    Curated &amp; Listed by <span>Prashant S.</span> • Grand Line Archive
-  </footer>
-
   <script src="movies.js"></script>
   <script>
     (function () {
-      const gridEl = document.getElementById("movieGrid");
-      if (!gridEl || typeof MOVIES === "undefined" || !Array.isArray(MOVIES)) {
+      const grid = document.getElementById("movieGrid");
+      if (!grid || typeof MOVIES === "undefined" || !Array.isArray(MOVIES)) {
         return;
       }
 
-      gridEl.innerHTML = MOVIES.map(function (movie) {
+      grid.innerHTML = MOVIES.map(function (movie) {
         return (
           '<article class="movie-card">' +
-            '<a href="movie.html?id=' + movie.id + '" class="card-link">' +
-              '<div class="banner ' + movie.bannerClass + '">' +
-                '<img src="' + movie.image + '" alt="' + movie.title + '" class="card-poster">' +
-                '<span class="year-badge">' + movie.year + "</span>" +
-                '<div class="banner-overlay">' +
-                  '<span class="banner-num">' + movie.num + "</span>" +
-                  '<span class="banner-title">' + movie.bannerTitle + "</span>" +
-                "</div>" +
+            '<div class="banner ' + movie.bannerClass + '">' +
+              '<img src="' + movie.image + '" alt="' + movie.title + '" class="poster-img">' +
+              '<span class="year-badge">' + movie.year + "</span>" +
+              '<div class="banner-overlay">' +
+                '<span class="banner-num">' + movie.num + "</span>" +
+                '<span class="banner-title">' + movie.bannerTitle + "</span>" +
               "</div>" +
-              '<div class="card-body">' +
-                "<div>" +
-                  "<h2>" + movie.title + "</h2>" +
-                  "<p>" + movie.summary + "</p>" +
-                "</div>" +
-                '<span class="tag">' + movie.saga + "</span>" +
+            "</div>" +
+            '<div class="card-body">' +
+              "<div>" +
+                "<h2>" + movie.title + "</h2>" +
+                "<p>" + movie.summary + "</p>" +
               "</div>" +
-            "</a>" +
+              '<span class="tag">' + movie.saga + "</span>" +
+            "</div>" +
           "</article>"
         );
       }).join("");
 
-      gridEl.querySelectorAll(".card-poster").forEach(function (img) {
+      grid.querySelectorAll(".poster-img").forEach(function (img) {
         img.addEventListener("error", function () {
           img.style.display = "none";
         });
       });
     })();
   </script>
-  <script src="ambience.js" defer></script>
 </body>
   </html>
   
