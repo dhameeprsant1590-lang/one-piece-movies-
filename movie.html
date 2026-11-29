@@ -2,253 +2,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Movie Details — One Piece Collection</title>
-
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #f59e0b;
-      --border: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      padding: 2rem 1.5rem;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn.disabled {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .detail-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-banner {
-      position: relative;
-      height: 300px;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1d4ed8, #0f172a);
-    }
-
-    .b-gold { background: linear-gradient(135deg, #b45309, #f59e0b); }
-    .b-red { background: linear-gradient(135deg, #991b1b, #ef4444); }
-    .b-purple { background: linear-gradient(135deg, #581c87, #9333ea); }
-    .b-teal { background: linear-gradient(135deg, #115e59, #14b8a6); }
-    .b-ocean { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
-    .b-dark { background: linear-gradient(135deg, #1f2937, #4b5563); }
-
-    .hero-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      z-index: 1;
-    }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(15, 23, 42, 0.95) 8%,
-        rgba(15, 23, 42, 0.35) 60%,
-        transparent 100%
-      );
-      z-index: 2;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      padding: 1.5rem;
-      width: 100%;
-    }
-
-    .hero-num {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .hero-content h1 {
-      font-size: 1.85rem;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .detail-body {
-      padding: 1.75rem;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .meta-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-    }
-
-    .meta-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      color: var(--text-main);
-      margin-bottom: 0.5rem;
-    }
-
-    .synopsis {
-      color: var(--text-main);
-      font-size: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .extra-notes {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-      gap: 1rem;
-    }
-
-    .not-found {
-      text-align: center;
-      padding: 3rem 1.5rem;
-    }
-
-    .not-found h2 {
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 1.25rem 1rem;
-      }
-
-      .hero-banner {
-        height: 215px;
-      }
-
-      .hero-content h1 {
-        font-size: 1.35rem;
-      }
-
-      .detail-body {
-        padding: 1.25rem;
-      }
-
-      .nav-footer {
-        gap: 0.5rem;
-      }
-
-      .nav-footer .btn {
-        font-size: 0.75rem;
-        padding: 0.5rem 0.65rem;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071522">
+  <title>Movie Details | Grand Line Archive</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+<body class="detail-page">
 
-<body>
-  <div class="container">
+  <div class="ocean-background">
+    <div class="ocean-glow"></div>
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+    <div class="particles" id="particles"></div>
+  </div>
 
-    <div class="top-bar">
-      <a href="index.html" class="btn">&larr; Back to All Movies</a>
+  <nav class="top-nav">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">☠</span>
+      <span>GRAND LINE <b>ARCHIVE</b></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Movie Collection</a>
     </div>
+
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      ARCHIVE ONLINE
+    </div>
+  </nav>
+
+  <main class="detail-container">
+    <a href="index.html" class="back-link">
+      <span>←</span> RETURN TO THE ARCHIVE
+    </a>
 
     <article class="detail-card" id="movieDetail"></article>
 
-    <div class="nav-footer" id="prevNextBar"></div>
+    <div class="detail-navigation" id="prevNextBar"></div>
+  </main>
 
-  </div>
+  <footer class="site-footer">
+    <span>GRAND LINE ARCHIVE</span>
+    <span>CURATED BY PRASHANT S.</span>
+    <span>SET SAIL · 2026</span>
+  </footer>
 
   <script src="movies.js"></script>
 
@@ -259,221 +58,201 @@
     const detailEl = document.getElementById("movieDetail");
     const navBarEl = document.getElementById("prevNextBar");
 
-    // Check that the movie database loaded
+    function createElement(tag, className, text) {
+      const el = document.createElement(tag);
+
+      if (className) el.className = className;
+      if (text !== undefined && text !== null) {
+        el.textContent = text;
+      }
+
+      return el;
+    }
+
+    function createLink(text, href, disabled) {
+      const link = createElement("a", "detail-nav-link", text);
+      link.href = href;
+
+      if (disabled) {
+        link.classList.add("disabled");
+        link.setAttribute("aria-disabled", "true");
+      }
+
+      return link;
+    }
+
     if (typeof MOVIES === "undefined" || !Array.isArray(MOVIES)) {
       detailEl.textContent = "Movie database could not be loaded.";
     } else {
-
       const movieIndex = MOVIES.findIndex(function (movie) {
-        return movie.id === movieId;
+        return Number(movie.id) === movieId;
       });
 
-      // Helper to create elements
-      function createElement(tag, className, text) {
-        const element = document.createElement(tag);
-
-        if (className) {
-          element.className = className;
-        }
-
-        if (text !== undefined && text !== null) {
-          element.textContent = text;
-        }
-
-        return element;
-      }
-
-      // Helper to create links
-      function createLink(text, href, disabled) {
-        const link = createElement("a", "btn", text);
-        link.href = href;
-
-        if (disabled) {
-          link.classList.add("disabled");
-          link.setAttribute("aria-disabled", "true");
-        }
-
-        return link;
-      }
-
-      // Movie not found
       if (movieIndex === -1) {
-        document.title = "Movie Not Found — One Piece Collection";
+        document.title = "Movie Not Found | Grand Line Archive";
 
         const notFound = createElement("div", "not-found");
-
-        const heading = createElement(
-          "h2",
-          "",
-          "Movie Not Found"
-        );
-
+        const heading = createElement("h2", "", "Voyage Not Found");
         const message = createElement(
           "p",
           "",
-          "We couldn't find that movie in the archive."
+          "This film could not be found in the archive."
         );
 
-        message.style.color = "var(--text-muted)";
-        message.style.marginBottom = "1.25rem";
-
-        const returnLink = createLink(
-          "Return to Collection",
-          "index.html",
-          false
+        const returnLink = createElement(
+          "a",
+          "primary-button",
+          "← RETURN TO COLLECTION"
         );
+
+        returnLink.href = "index.html";
 
         notFound.append(heading, message, returnLink);
         detailEl.appendChild(notFound);
-      }
-
-      // Movie found
-      else {
+      } else {
         const movie = MOVIES[movieIndex];
+        const filmNumber = String(movieIndex + 1).padStart(2, "0");
 
         document.title =
-          movie.title + " (" + movie.year + ") — One Piece Collection";
+          movie.title + " | Grand Line Archive";
 
-        // Hero banner
-        const hero = createElement(
-          "div",
-          "hero-banner " + (movie.bannerClass || "")
-        );
+        // Cinematic hero
+        const hero = createElement("div", "detail-hero");
 
         const heroImage = createElement("img");
-        heroImage.src = movie.image;
+        heroImage.src =
+          movie.image || "images/movie-" + filmNumber + ".jpg";
         heroImage.alt = movie.title;
 
-        heroImage.addEventListener("error", function () {
+        heroImage.onerror = function () {
           heroImage.style.display = "none";
-        });
+        };
 
-        const heroContent = createElement("div", "hero-content");
-
-        const heroNum = createElement(
-          "span",
-          "hero-num",
-          movie.num + " • " + movie.year
+        const heroContent = createElement(
+          "div",
+          "detail-hero-content"
         );
 
-        const heroTitle = createElement("h1", "", movie.title);
+        const number = createElement(
+          "span",
+          "detail-number",
+          "THEATRICAL FILM " + filmNumber + "  •  " + movie.year
+        );
 
-        heroContent.append(heroNum, heroTitle);
+        const title = createElement("h1", "", movie.title);
+
+        const description = createElement(
+          "p",
+          "",
+          movie.summary || "A cinematic voyage across the Grand Line."
+        );
+
+        heroContent.append(number, title, description);
         hero.append(heroImage, heroContent);
 
-        // Detail body
-        const detailBody = createElement("div", "detail-body");
+        // Main body
+        const body = createElement("div", "detail-content");
 
-        // Metadata
-        const metaGrid = createElement("div", "meta-grid");
+        // Metadata cards
+        const metaGrid = createElement("div", "detail-meta");
 
         const metadata = [
-          ["Release Year", movie.year],
-          ["Runtime", movie.runtime],
-          ["Era / Saga", movie.saga],
-          ["Main Antagonist", movie.villain],
-          ["Director", movie.director],
-          ["Canon Status", movie.canon]
+          ["RELEASE YEAR", movie.year || "Unknown"],
+          ["RUNTIME", movie.runtime || "Not listed"],
+          ["SAGA / ERA", movie.saga || "One Piece"],
+          ["MAIN ANTAGONIST", movie.villain || "Not listed"],
+          ["DIRECTOR", movie.director || "Not listed"],
+          ["CANON STATUS", movie.canon || "Movie"]
         ];
 
         metadata.forEach(function (item) {
-          const metaBox = createElement("div", "meta-box");
+          const box = createElement("div", "meta-item");
+          const label = createElement("span", "", item[0]);
+          const value = createElement("strong", "", item[1]);
 
-          const label = createElement(
-            "span",
-            "meta-label",
-            item[0]
-          );
-
-          const value = createElement(
-            "span",
-            "meta-value",
-            item[1]
-          );
-
-          metaBox.append(label, value);
-          metaGrid.appendChild(metaBox);
+          box.append(label, value);
+          metaGrid.appendChild(box);
         });
 
-        // Overview
-        const overviewTitle = createElement(
-          "h2",
-          "section-title",
-          "Overview"
+        // Synopsis
+        const overview = createElement("section", "detail-section");
+        const overviewTitle = createElement("h2", "", "Voyage Overview");
+        const overviewText = createElement(
+          "p",
+          "",
+          movie.summary || "Synopsis not available."
         );
 
-        const synopsis = createElement(
-          "p",
-          "synopsis",
-          movie.summary
-        );
+        overview.append(overviewTitle, overviewText);
 
         // Details
-        const detailsTitle = createElement(
-          "h2",
-          "section-title",
-          "About This Film"
-        );
-
-        const details = createElement(
+        const detailsSection = createElement("section", "detail-section");
+        const detailsTitle = createElement("h2", "", "About This Film");
+        const detailsText = createElement(
           "p",
-          "extra-notes",
-          movie.details
+          "",
+          movie.details || "Additional film details are not available."
         );
 
-        detailBody.append(
-          metaGrid,
-          overviewTitle,
-          synopsis,
-          detailsTitle,
-          details
-        );
+        detailsSection.append(detailsTitle, detailsText);
 
-        detailEl.append(hero, detailBody);
+        body.append(metaGrid, overview, detailsSection);
+        detailEl.append(hero, body);
 
-        // Previous and next movies
-        const prevMovie =
-          movieIndex > 0 ? MOVIES[movieIndex - 1] : null;
+        // Previous and next
+        const previous = movieIndex > 0
+          ? MOVIES[movieIndex - 1]
+          : null;
 
-        const nextMovie =
-          movieIndex < MOVIES.length - 1
-            ? MOVIES[movieIndex + 1]
-            : null;
+        const next = movieIndex < MOVIES.length - 1
+          ? MOVIES[movieIndex + 1]
+          : null;
 
-        // Previous
-        if (prevMovie) {
-          const previousLink = createLink(
-            "← " + prevMovie.num + ": " + prevMovie.bannerTitle,
-            "movie.html?id=" + prevMovie.id,
-            false
+        if (previous) {
+          navBarEl.appendChild(
+            createLink(
+              "← PREVIOUS: " + previous.title,
+              "movie.html?id=" + previous.id,
+              false
+            )
           );
-
-          navBarEl.appendChild(previousLink);
         } else {
           navBarEl.appendChild(
-            createLink("← Previous", "#", true)
+            createLink("← FIRST FILM", "#", true)
           );
         }
 
-        // Next
-        if (nextMovie) {
-          const nextLink = createLink(
-            nextMovie.num + ": " + nextMovie.bannerTitle + " →",
-            "movie.html?id=" + nextMovie.id,
-            false
+        if (next) {
+          navBarEl.appendChild(
+            createLink(
+              "NEXT VOYAGE: " + next.title + " →",
+              "movie.html?id=" + next.id,
+              false
+            )
           );
-
-          navBarEl.appendChild(nextLink);
         } else {
           navBarEl.appendChild(
-            createLink("Next →", "#", true)
+            createLink("END OF THE ARCHIVE →", "#", true)
           );
         }
+      }
+    }
+
+    // Ambient particles
+    const particleContainer = document.getElementById("particles");
+
+    if (particleContainer) {
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement("span");
+        particle.className = "particle";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 12 + "s";
+        particle.style.animationDuration = 8 + Math.random() * 12 + "s";
+        particleContainer.appendChild(particle);
       }
     }
   </script>
 
   <script src="ambience.js" defer></script>
 </body>
-  </html>
-  
+</html>
