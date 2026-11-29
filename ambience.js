@@ -29,7 +29,7 @@
   audio.addEventListener("canplay", applySavedTime, { once: true });
 
   function saveTimestamp() {
-    if (!audio.paused && Number.isFinite(audio.currentTime) && audio.currentTime >= 0) {
+    if (Number.isFinite(audio.currentTime) && audio.currentTime >= 0) {
       sessionStorage.setItem(STORAGE_KEY_TIME, String(audio.currentTime));
     }
   }
@@ -40,7 +40,7 @@
       await audio.play();
       saveTimestamp();
     } catch (_) {
-      // Blocked until user interacts with the page
+      // Browser may wait for a tap if autoplay is blocked
     }
   }
 
@@ -56,7 +56,30 @@
     window.addEventListener(evt, unlockAudio, { passive: true });
   });
 
-  // Save timestamp every ~1s while playing so switching movies keeps position
+  // Resume when returning via mobile Back button (including bfcache restores)
+  window.addEventListener("pageshow", (event) => {
+    const latestSaved = parseFloat(sessionStorage.getItem(STORAGE_KEY_TIME) || "0");
+    if (Number.isFinite(latestSaved) && latestSaved > 0 && Number.isFinite(audio.duration) && audio.duration > 0) {
+      const targetTime = latestSaved % audio.duration;
+      if (Math.abs(audio.currentTime - targetTime) > 1.5) {
+        try {
+          audio.currentTime = targetTime;
+        } catch (_) {}
+      }
+    }
+    if (event.persisted || audio.paused) {
+      startMusic();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      saveTimestamp();
+    } else if (audio.paused) {
+      startMusic();
+    }
+  });
+
   let lastSavedAt = 0;
   audio.addEventListener("timeupdate", () => {
     const now = Date.now();
@@ -66,12 +89,10 @@
     }
   });
 
-  // Save right when clicking any link (like movie cards or Prev/Next buttons)
   document.addEventListener(
     "click",
     (e) => {
-      const link = e.target.closest("a");
-      if (link) {
+      if (e.target.closest("a")) {
         saveTimestamp();
       }
     },
@@ -79,7 +100,4 @@
   );
 
   window.addEventListener("pagehide", saveTimestamp);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) saveTimestamp();
-  });
 })();
